@@ -1,4 +1,4 @@
-# GENERATED 2026-11-20 11:48:04 by genera_sprocess.py
+# GENERATED 2026-11-27 09:28:31 by genera_sprocess.py
 # from constraint_iniziali.py + sprocess_fps.template.cmd -- DO NOT EDIT BY HAND
 
 # 2D pMOSFET on SOI substrate (Sentaurus Process)
@@ -57,7 +57,7 @@ deposit material= {Oxide} type= isotropic time= 1 rate= {0.0015}
 # Poly gate deposition
 # --------------------
 
-deposit material= {PolySilicon} type= anisotropic time= 1 rate= {0.05}
+deposit material= {Tungsten} type= anisotropic time= 1 rate= {0.05}
 
 
 # Poly gate pattern/etch
@@ -65,7 +65,7 @@ deposit material= {PolySilicon} type= anisotropic time= 1 rate= {0.05}
 
 mask name= gate_mask left=-1 right= 20<nm>
 
-etch material= {PolySilicon} type= anisotropic time= 1 rate= {0.055} mask= gate_mask
+etch material= {Tungsten} type= anisotropic time= 1 rate= {0.055} mask= gate_mask
 
 struct tdr= n@node@_NMOS1;
 
@@ -98,7 +98,7 @@ struct tdr= n@node@_NMOS5 ; # LDD Diffuse
 # RTA of LDD implants
 # -------------------
 
-diffuse temperature= 1050<C> time= 5<s>
+diffuse temperature= 1050<C> time= 0.5<s>
 
 struct tdr= n@node@_NMOS10 ; # LDD RTA
 
@@ -129,7 +129,7 @@ struct tdr= n@node@_NMOS14 ; # P+ implantation
 # Final RTA
 # ---------------------------
 
-diffuse temperature= 1050<C> time= 10<s>
+diffuse temperature= 1050<C> time= 2<s>
 
 struct tdr= n@node@_NMOS15 ; # Final RTA
 

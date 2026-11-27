@@ -54,7 +54,7 @@ deposit material= {Oxide} type= isotropic time= 1 rate= {%%t_ox_um%%}
 # Poly gate deposition
 # --------------------
 
-deposit material= {PolySilicon} type= anisotropic time= 1 rate= {%%gate_high_um%%}
+deposit material= {Tungsten} type= anisotropic time= 1 rate= {%%gate_high_um%%}
 
 
 # Poly gate pattern/etch
@@ -62,7 +62,7 @@ deposit material= {PolySilicon} type= anisotropic time= 1 rate= {%%gate_high_um%
 
 mask name= gate_mask left=-1 right= %%Lg_half%%
 
-etch material= {PolySilicon} type= anisotropic time= 1 rate= {%%poly_etch_um%%} mask= gate_mask
+etch material= {Tungsten} type= anisotropic time= 1 rate= {%%poly_etch_um%%} mask= gate_mask
 
 struct tdr= n@node@_NMOS1;
 

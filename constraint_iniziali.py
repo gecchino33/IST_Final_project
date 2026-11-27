@@ -10,7 +10,7 @@ T_BOX = 50e-9              # m
 Spacer = 10e-9             # m, materiale Si3N4
 gate_high = 50e-9          # m
 t_ox = 1.5e-9              # m
-c_ox = 3.9 * 8.854e-12 / t_ox  # F/m^2
+c_ox = 3.9 * 8.854e-12 / t_ox   # F/m^2
 width_mos = 200e-9         # m
 thickness_sub = 400e-9     # m
 
@@ -36,5 +36,5 @@ E_ldd_keV = 0.5
 # Tempi di annealing [s] (1050 C). Sono ancora quelli del tutorial 0.18 um:
 # con Lg = 40 nm e film da 10 nm probabilmente vanno ridotti.
 t_act_ldd_s = 0.1
-t_rta_ldd_s = 5.0
-t_rta_final_s = 10.0
+t_rta_ldd_s = 0.5
+t_rta_final_s = 2.0
