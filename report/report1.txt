@@ -1,0 +1,76 @@
+================================================================================
+RIEPILOGO TECNICO DELLE MODIFICHE AL PROGETTO - pMOSFET SOI (Lg = 40 nm)
+================================================================================
+
+1. ARCHITETTURA DI BASE E SUBSTRATO SOI (SPROCESS)
+--------------------------------------------------------------------------------
+- Configurazione adottata: Film di Silicio attivo da 10 nm sopra un ossido
+  sepolto (BOX) da 50 nm e substrato di supporto in Silicio.
+- Motivazione fisica (Lezioni 3 e 11): Nei nodi scalati a 40 nm, la struttura
+  Silicon-on-Insulator (UTB/SOI) confina verticalmente il canale eliminando le
+  correnti di dispersione verso il substrato (leakage) e sopprimendo gli effetti
+  di canale corto (SCE: Vth roll-off e DIBL) grazie al migliore controllo
+  elettrostatico rispetto a un dispositivo Bulk planare.
+
+2. DROGAGGIO DEL BODY E DEL CANALE (SPROCESS)
+--------------------------------------------------------------------------------
+- Modifica apportata: Inizializzazione del substrato di tipo n con Fosforo
+  (Phosphorus) a bassa concentrazione (1.0e15 cm^-3), rimuovendo gli impianti
+  profondi di p-well e i pocket/halo del template nMOS.
+- Motivazione fisica (Lezioni 3, 9 e 16):
+  * Inversione di polarità: Per realizzare un pMOS, il body deve essere di tipo n
+    (donori) affinché sotto tensione negativa di gate si formi un canale di
+    inversione di lacune tra Source e Drain p+.
+  * Basso drogaggio del film sottile: In un dispositivo FD-SOI con film da 10 nm
+    completamente svuotato, l'integrità elettrostatica è già garantita dallo
+    spessore ridotto del silicio. Mantenere il canale quasi intrinseco (1e15 cm^-3)
+    evita il degrado della mobilità delle lacune dovuto allo scattering da
+    impurezze ionizzate (Coulomb scattering) e riduce la variabilità statistica
+    della tensione di soglia.
+
+3. MATERIALE DI GATE: PASSAGGIO DA POLISILICIO A TUNGSTENO (SPROCESS / SDEVICE)
+--------------------------------------------------------------------------------
+- Modifica apportata: Sostituzione del gate in PolySilicon non drogato con un
+  gate metallico in Tungsteno (Tungsten) e rimozione della riossidazione del
+  polisilicio (che avrebbe consumato parte dei 10 nm del film attivo di Silicio).
+- Motivazione fisica (Lezioni 14, 18 e 19):
+  * Eliminazione del Poly-Depletion Effect: Un gate in polisilicio con drogaggio
+    finito sviluppa una zona di svuotamento interna (xd_POLY) che introduce una
+    caduta di potenziale parassita (V_POLY) e una capacità C_POLY in serie a C_ox,
+    riducendo la capacità totale in forte inversione e innalzando |Vth|. Il
+    metallo elimina questo degrado e abbatte la resistenza parassita di gate.
+  * Ruolo del Workfunction (Lezione 19): Il Tungsteno puro è un metallo mid-gap
+    (q*Phi_M ~ 4.65 eV), che su un canale FD-SOI quasi intrinseco mantiene una
+    |Vth| elevata (~ -0.83 / -0.86 V), limitando l'overdrive utile |VDD - Vth|
+    e quindi la corrente ION (~ 80 uA/um). Per portare |Vth| verso -0.35 V e
+    aumentare ION mantenendo Ion/Ioff > 10^4, è necessario ingegnerizzare il
+    workfunction verso la banda di valenza (es. Phi_M ~ 4.95 eV in SDEVICE,
+    equivalente alle leghe Dual Metal / MIG viste a lezione).
+
+4. ESTENSIONI LDD, SPACER IN NITRURO E GIUNZIONI S/D P+ (SPROCESS)
+--------------------------------------------------------------------------------
+- Modifiche apportate:
+  * Sostituzione dell'Arsenico con il Boro (Boron, accettore) sia per le
+    estensioni LDD (a bassa energia, 0.5 keV, e attivazione rapida 0.05 s) sia
+    per le regioni profonde di Source/Drain (1 keV, RTA finale ridotto a 2 s).
+  * Incremento della dose LDD rispetto al valore iniziale (da 5.0e12 cm^-2).
+  * Spacer laterali realizzati in Nitruro di Silicio (Si3N4, 10 nm) tramite
+    deposizione isotropa e attacco anisotropo.
+- Motivazione fisica (Lezioni 7, 13, 15 e 20):
+  * Riduzione del campo elettrico al Drain (Lezione 13): Le estensioni LDD p-
+    graduano il profilo di drogaggio vicino al canale, abbassando il picco di
+    campo elettrico al drain e prevenendo il degrado da Hot Carriers.
+  * Compromesso Dose LDD vs Resistenza Serie: Sul film ultrasottile da 10 nm,
+    una dose LDD troppo bassa rende le estensioni altamente resistive, causando
+    una forte caduta ohmica (ID * RSD) che strozza ION e sposta l'intercetta
+    lineare della soglia. Alzare la dose LDD riduce RSD e migliora la pendenza
+    in regione lineare, bilanciando il lieve aumento di DIBL.
+  * Controllo del budget termico (Lezione 7): Ridurre il tempo di RTA (2 s) e
+    l'energia di impianto confina i profili gaussiani (Rp, dRp) entro i 10 nm
+    di silicio ed evita un'eccessiva diffusione laterale sotto il gate (L' > L),
+    preservando la lunghezza effettiva del canale (Lg = 40 nm).
+  * Spacer in Si3N4 (Lezioni 15 e 20): Mascherano l'impianto P+ ad alta dose
+    mantenendolo a 10 nm dal bordo del gate e garantiscono la selettività
+    chimica richiesta nei processi moderni (SAC).
+    
+================================================================================

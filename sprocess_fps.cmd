@@ -1,4 +1,4 @@
-# GENERATED 2026-11-27 09:28:31 by genera_sprocess.py
+# GENERATED 2026-11-28 16:21:11 by genera_sprocess.py
 # from constraint_iniziali.py + sprocess_fps.template.cmd -- DO NOT EDIT BY HAND
 
 # 2D pMOSFET on SOI substrate (Sentaurus Process)
@@ -83,11 +83,11 @@ struct tdr= n@node@_NMOS2; # PolyGate
 refinebox Silicon min= {0.0 0.01} max= {0.01 0.05} xrefine= {0.0005 0.0005 0.0005} yrefine= {0.002 0.002 0.002} add
 grid remesh
 
-implant Boron dose= 5.000e+12<cm-2> energy= 0.5<keV> tilt= 0 rotation= 0
+implant Boron dose= 2.500e+13<cm-2> energy= 0.5<keV> tilt= 0 rotation= 0
 
 struct tdr= n@node@_NMOS4 ; # LDD Implant
 
-diffuse temperature= 1050<C> time= 0.1<s> ; # Quick activation
+diffuse temperature= 1050<C> time= 0.05<s> ; # Quick activation
 
 struct tdr= n@node@_NMOS5 ; # LDD Diffuse
 
@@ -98,9 +98,9 @@ struct tdr= n@node@_NMOS5 ; # LDD Diffuse
 # RTA of LDD implants
 # -------------------
 
-diffuse temperature= 1050<C> time= 0.5<s>
+# diffuse temperature= 1050<C> time= 0.5<s>
 
-struct tdr= n@node@_NMOS10 ; # LDD RTA
+# struct tdr= n@node@_NMOS10 ; # LDD RTA
 
 
 # Nitride spacer

@@ -95,9 +95,9 @@ struct tdr= n@node@_NMOS5 ; # LDD Diffuse
 # RTA of LDD implants
 # -------------------
 
-diffuse temperature= 1050<C> time= %%t_rta_ldd%%<s>
+# diffuse temperature= 1050<C> time= %%t_rta_ldd%%<s>
 
-struct tdr= n@node@_NMOS10 ; # LDD RTA
+# struct tdr= n@node@_NMOS10 ; # LDD RTA
 
 
 # Nitride spacer
