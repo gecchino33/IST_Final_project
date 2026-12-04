@@ -29,14 +29,14 @@ Al_thickness = 30e-9       # m, contatti in alluminio
 # Dose [cm^-2] = concentrazione media voluta [cm^-3] x spessore del film [cm].
 # E' una prima stima: va verificata sul profilo (file .plx) dopo l'annealing.
 dose_sd = p_plus_doping * T_si * 100
-dose_ldd = 2.5e13
+dose_ldd = 1e13
 
 # Energie dell'impianto di Boro [keV]: valori iniziali da tarare (Rp ~ T_si/3 - T_si/2).
-E_sd_keV = 1.0
-E_ldd_keV = 0.5
+E_sd_keV = 0.7
+E_ldd_keV = 0.3
 
 # Tempi di annealing [s] (1050 C). Sono ancora quelli del tutorial 0.18 um:
 # con Lg = 40 nm e film da 10 nm probabilmente vanno ridotti.
 t_act_ldd_s = 0.05
 t_rta_ldd_s = 0.5
-t_rta_final_s = 2.0
+t_rta_final_s = 0.05
