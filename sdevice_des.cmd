@@ -35,6 +35,11 @@ Physics
 	Temperature=300
 }
 
+Physics (Material = "Tungsten")
+{
+	MetalWorkfunction = 4.95
+}
+
 Plot
 {
 	Potential ElectricField/Vector
