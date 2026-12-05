@@ -37,7 +37,7 @@ Physics
 
 Physics (Material = "Tungsten")
 {
-	MetalWorkfunction = 4.95
+    MetalWorkfunction(Workfunction = 4.75)
 }
 
 Plot
