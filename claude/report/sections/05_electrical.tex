@@ -1,0 +1,153 @@
+% =====================================================================
+\chapter{Phase 3 -- Electrical simulation}
+\label{sec:electrical}
+
+% ---------------------------------------------------------------------
+\section{Simulation setup}
+
+The final structure (\file{n1\_presimulation\_fps.tdr}) was simulated with
+\sdevice; the command file is reported in \cref{app:sdevice}. The
+main settings are:
+
+\begin{itemize}
+  \item \textbf{Physical models:} drift-diffusion with
+    doping-dependent mobility, mobility degradation due to the
+    transverse field (\texttt{Enormal}, important with a 1.5\,nm oxide),
+    velocity saturation (\texttt{HighFieldSaturation}),
+    Shockley--Read--Hall recombination; $T = 300$\,K.
+  \item \textbf{Gate:} tungsten with $\PhiM = 4.75$\,eV, set in \file{sdevice\_des.cmd} with\\
+    \texttt{Physics(Material="Tungsten") \{ MetalWorkfunction(Workfunction=4.75) \}}.
+  \item \textbf{Bias convention (pMOS):} source and substrate (back gate)
+    at 0\,V, drain and gate swept to \emph{negative} voltages. Currents are
+    given per unit width (2D simulation, $W = 1\,\mu$m) and in absolute value.
+  \item \textbf{Supply voltage:} $|\VDD| = \vddval$\,V.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Simulated characteristics.}
+\label{tab:bias}
+\small
+\begin{tabular}{@{}l l l@{}}
+\toprule
+\textbf{Characteristic} & \textbf{Bias} & \textbf{Output file prefix} \\
+\midrule
+$\ID$--$\VGS$, linear     & $\VDS = \vdslin$\,V, $\VGS: 0\rightarrow-1$\,V & \file{IDVG\_VD0d05\_} \\
+$\ID$--$\VGS$, saturation & $\VDS = \vdssat$\,V, $\VGS: 0\rightarrow-1$\,V  & \file{IDVG\_VD1d0\_} \\
+$\ID$--$\VDS$, output     & $\VGS = -1$\,V, $\VDS: 0\rightarrow-1$\,V       & \file{IDVD\_VG1d0\_} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each sweep starts from the equilibrium solution (\texttt{Load(FilePrefix="equil")}):
+the drain is first ramped to its final value and then the gate is swept,
+with 100 points recorded per sweep (10\,mV steps).
+
+% ---------------------------------------------------------------------
+\section{Transfer characteristics}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/electrical/Vgs_Id.png}
+\caption{Simulated transfer characteristics $|\ID|$ (A/$\mu$m, log scale) vs.\
+$\VGS$ (V). Black: $\VDS = \vdslin$\,V; red: $\VDS = \vdssat$\,V.}
+\label{fig:idvg}
+\end{figure}
+
+\begin{guideline}[FIGURE \ref{fig:idvg} -- improve before submission]
+The exported plot has no axis titles and the legend reads
+\texttt{TotalCurrent\_drain} / \texttt{TotalCurrent\_drain.1}. In
+\textsc{Inspect}: plot $|\ID|$ vs.\ $\VGS$, set the axis labels
+(``Gate voltage $V_{GS}$ (V)'', ``$|I_D|$ (A/$\mu$m)''), rename the curves
+($V_{DS}=-0.05$\,V, $V_{DS}=-1$\,V), and add a second panel with a
+\emph{linear} y-axis (useful for $g_m$ and the linear-extrapolation $\Vth$).
+Overwrite \file{figures/electrical/Vgs\_Id.png} or add a new file.
+\end{guideline}
+
+The device shows a clear p-channel behaviour: the current is negligible for
+$\VGS = 0$ and increases by more than four decades when the gate is driven to
+$-1$\,V. The two curves are parallel in the subthreshold region, with an
+almost constant horizontal shift that is the signature of DIBL.
+
+% ---------------------------------------------------------------------
+\section{Extraction methods and figures of merit}
+
+\begin{description}[leftmargin=0pt]
+  \item[Threshold voltage.] \textbf{Constant-current method}: $\Vth$ is the gate
+    voltage at which $|\ID| = I_\mathrm{crit} = 100\,\mathrm{nA}\cdot W/\Lg =
+    \icrit\,\mu$A/$\mu$m (with $W = 1\,\mu$m and $\Lg = 40$\,nm). It is evaluated
+    both at $\VDS = \vdslin$\,V ($V_\mathrm{th,lin}$) and at
+    $\VDS = \vdssat$\,V ($V_\mathrm{th,sat}$).
+  \item[Subthreshold swing.] $SS = \left(\dfrac{\partial\log_{10}|\ID|}{\partial \VGS}\right)^{-1}$,
+    evaluated as the minimum value over one decade of current in the
+    subthreshold region ($10^{-8}$--$10^{-7}$\,A/$\mu$m for the linear curve,
+    $10^{-7}$--$10^{-6}$\,A/$\mu$m for the saturation curve).
+  \item[DIBL.] $\mathrm{DIBL} = -\dfrac{V_\mathrm{th,sat}-V_\mathrm{th,lin}}{V_\mathrm{DS,sat}-V_\mathrm{DS,lin}}$,
+    with $|\Delta\VDS| = 0.95$\,V.
+  \item[On/off currents.] $\Ion = |\ID|$ at $\VGS = \VDS = -|\VDD|$;
+    $\Ioff = |\ID|$ at $\VGS = 0$, $\VDS = -|\VDD|$.
+\end{description}
+
+\begin{table}[htbp]
+\centering
+\caption{Figures of merit at $T = 300$\,K, $|\VDD| = \vddval$\,V, source and back
+gate grounded.}
+\label{tab:fom}
+\small
+\begin{tabular}{@{}l l c c@{}}
+\toprule
+\textbf{Figure of merit} & \textbf{Condition} & \textbf{Value} & \textbf{Target} \\
+\midrule
+$V_\mathrm{th,lin}$ & $\VDS = \vdslin$\,V & $\vthlin$\,V & $-0.25$/$-0.40$\,V \\
+$V_\mathrm{th,sat}$ & $\VDS = \vdssat$\,V & $\vthsat$\,V & -- \\
+$SS_\mathrm{lin}$   & $\VDS = \vdslin$\,V & $\approx\sslin$\,mV/dec & $<100$\,mV/dec \\
+$SS_\mathrm{sat}$   & $\VDS = \vdssat$\,V & $\approx\sssat$\,mV/dec & $<100$\,mV/dec \\
+DIBL                & $\vdslin \rightarrow \vdssat$\,V & $\approx\dibl$\,mV/V & $<100$\,mV/V \\
+$\Ion$              & $\VGS=\VDS=\vdssat$\,V & $\approx\ionsat\,\mu$A/$\mu$m & -- \\
+$\Ioff$             & $\VGS=0$, $\VDS=\vdssat$\,V & $\approx\ioffsat$\,nA/$\mu$m & -- \\
+$\Ion/\Ioff$        & $|\VDS| = \vddval$\,V & $\approx\ionoff\times10^{4}$ & $\boldsymbol{\geq10^{4}}$ \\
+$\Ion/\Ioff$        & $|\VDS| = 0.05$\,V & $\approx\ionofflin\times10^{4}$ & -- \\
+\midrule
+$\Ion/\Ioff$        & $|\VDD| = 0.8$\,V & $\approx\ionoffEight\times10^{4}$ & $\geq10^{4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{guideline}[NUMBERS -- verify with Inspect]
+The values in \cref{tab:fom} were read graphically from \cref{fig:idvg}
+(accuracy $\approx\pm10$\,mV on $\Vth$, $\pm5$\,mV/dec on $SS$). Before
+submission, extract them from the \file{.plt} files with
+\textsc{Inspect} (e.g.\ the \texttt{vtgm}/\texttt{vti} and \texttt{SS}
+functions of the extraction library, or by exporting the curves to CSV) and
+update \file{values.tex}: every number in the report is taken from there.
+Optionally add $V_\mathrm{th,lin}$ with the maximum-$g_m$ linear-extrapolation
+method and compare it with the constant-current value.
+\end{guideline}
+
+\begin{keybox}[Specification check.]
+$\Ion/\Ioff \approx \ionoff\times10^{4}$ at $|\VDD| = \vddval$\,V, which
+satisfies the mandatory requirement $\Ion/\Ioff \geq 10^{4}$. The requirement is
+met also at the lower supply $|\VDD| = 0.8$\,V of the initial proposal
+($\approx\ionoffEight\times10^{4}$).
+\end{keybox}
+
+% ---------------------------------------------------------------------
+\section{Output characteristic}
+
+\begin{guideline}[OUTPUT CHARACTERISTIC -- figure to add]
+The command file already computes $\ID$--$\VDS$ at $\VGS = -1$\,V
+(\file{IDVD\_VG1d0\_n2\_des.plt}). Export it (linear axes) as
+\file{figures/electrical/Id\_Vd.png} and replace the placeholder. If time
+allows, add more curves ($\VGS = -0.4, -0.6, -0.8$\,V) by adding sweeps to
+\file{sdevice\_des.cmd}. Comment on: linear region slope (series resistance),
+saturation, output conductance (linked to DIBL).
+\end{guideline}
+
+\begin{figure}[htbp]
+\centering
+\placeholderfig[0.25\textheight]{$|\ID|$--$\VDS$ at $\VGS=-1$\,V
+(\file{figures/electrical/Id\_Vd.png}).\\
+Replace with \texttt{\textbackslash includegraphics}.}
+\caption{Output characteristic.}
+\label{fig:idvd}
+\end{figure}

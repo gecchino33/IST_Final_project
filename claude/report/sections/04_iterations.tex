@@ -1,0 +1,140 @@
+% =====================================================================
+\chapter{Design iterations}
+\label{sec:iterations}
+
+The values of \cref{sec:design} are the result of an iterative procedure. The
+command files were kept under version control, so each modification can be
+traced. \Cref{tab:iterations} summarises the evolution of the process
+parameters; the reasoning behind each step is discussed below.
+
+\begin{table}[htbp]
+\centering
+\caption{Evolution of the main process and device parameters across the
+iterations (changed values in bold). All anneals at 1050\,$^\circ$C.}
+\label{tab:iterations}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l l c c c c c c c@{}}
+\toprule
+\textbf{It.} & \textbf{Date} & \textbf{Gate} &
+\makecell{\textbf{LDD dose}\\(cm$^{-2}$)} & \makecell{\textbf{LDD $E$}\\(keV)} &
+\makecell{\textbf{LDD anneals}\\(s)} & \makecell{\textbf{S/D $E$}\\(keV)} &
+\makecell{\textbf{Final RTA}\\(s)} & \makecell{\textbf{$\PhiM$}\\(eV)} \\
+\midrule
+0 & 20 Nov & poly  & $4\times10^{14}$ (As) & 10 & 0.1 + 5 & 40 (As) & 10 & -- \\
+1 & 20 Nov & poly  & $\mathbf{5\times10^{12}}$ (B) & \textbf{0.5} & 0.1 + 5 & \textbf{1} (B) & 10 & -- \\
+2 & 27 Nov & \textbf{W} & $5\times10^{12}$ & 0.5 & 0.1 + \textbf{0.5} & 1 & \textbf{2} & default \\
+3 & 28 Nov & W     & $\mathbf{2.5\times10^{13}}$ & 0.5 & \textbf{0.05} & 1 & 2 & default \\
+4 & 4 Dec  & W     & $\mathbf{1\times10^{13}}$ & \textbf{0.3} & 0.05 & \textbf{0.7} & \textbf{0.05} & default \\
+5 & 4 Dec  & W     & $\mathbf{5\times10^{12}}$ & 0.3 & 0.05 & 0.7 & 0.05 & default \\
+6 & 4 Dec  & W     & $5\times10^{12}$ & 0.3 & 0.05 & 0.7 & 0.05 & \textbf{4.95} \\
+7 & 5 Dec  & W     & $5\times10^{12}$ & 0.3 & 0.05 & 0.7 & 0.05 & \textbf{4.75} \\
+\bottomrule
+\end{tabular}
+\\[0.4em]
+{\footnotesize It.~0 = Lab~1 template (bulk nMOS); It.~7 = final version.}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Total thermal budget at 1050\,$^\circ$C after the gate definition and
+corresponding intrinsic diffusion length of boron
+($D\approx5\times10^{-14}$\,cm$^2$/s, see \cref{pp:diffusion}).}
+\label{tab:budget}
+\small
+\begin{tabular}{@{}l c c@{}}
+\toprule
+\textbf{Iteration} & \textbf{Total time at 1050\,$^\circ$C} & \textbf{$\sqrt{Dt}$ (intrinsic)} \\
+\midrule
+1 (first SOI version)  & 0.1 + 5 + 10 = 15.1\,s   & $\approx 8.7$\,nm \\
+2                      & 0.1 + 0.5 + 2 = 2.6\,s   & $\approx 3.6$\,nm \\
+3                      & 0.05 + 2 = 2.05\,s       & $\approx 3.2$\,nm \\
+4--7 (final)           & 0.05 + 0.05 = 0.1\,s     & $\approx 0.7$\,nm \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Iteration 1 -- from the bulk nMOS template to an SOI pMOS}
+The Lab~1 file was converted into an SOI pMOS: three-region SOI substrate,
+deposited 1.5\,nm oxide, 50\,nm gate with a 20\,nm half-mask, removal of the
+p-well/APT/$V_t$ implants, of the halo implants and of the poly re-oxidation,
+and replacement of arsenic with boron for both the extensions and the
+source/drain. The implant parameters of the initial proposal were used
+(LDD: $5\times10^{12}$\,cm$^{-2}$, 0.5\,keV; S/D: $10^{14}$\,cm$^{-2}$, 1\,keV),
+while the anneals were still those of the template (0.1\,s + 5\,s + 10\,s at
+1050\,$^\circ$C). With this thermal budget, which was designed for a 180\,nm
+device, the diffusion length is comparable with the 20\,nm half gate length
+(\cref{tab:budget}) and with transient-enhanced diffusion the p-type
+extensions spread far under the gate, strongly reducing (or closing) the
+n-type channel region.
+
+\section{Iteration 2 -- metal gate and first reduction of the thermal budget}
+The polysilicon gate was replaced with \textbf{tungsten}, for the reasons
+explained in \cref{sec:design} (no poly-depletion, no re-oxidation, $\Vth$
+set by $\PhiM$). At the same time the LDD RTA was reduced from 5\,s to
+0.5\,s and the final RTA from 10\,s to 2\,s, reducing the thermal budget by a
+factor of about 6.
+
+\section{Iteration 3 -- LDD dose vs.\ series resistance}
+The electrical simulations were set up for a p-channel device (negative
+biases, transfer curves in the linear and saturation regions, see
+\cref{sec:electrical}) and the \texttt{Enormal} mobility degradation model
+was added. The first results, recorded in our internal notes, showed a
+\emph{large} $|\Vth|$ (around $0.8$\,V) and a low on-current
+($\approx80\,\mu$A/$\mu$m), which were attributed to two causes:
+(i) the work function of the default tungsten gate, close to mid-gap, and
+(ii) the high resistance of the thin, lightly doped extensions, which causes
+an ohmic drop $\ID R_\mathrm{SD}$ that reduces the effective overdrive.
+To reduce $R_\mathrm{SD}$ the LDD dose was raised to
+$2.5\times10^{13}$\,cm$^{-2}$; to compensate the higher amount of boron
+near the channel, the LDD activation was shortened to 50\,ms and the separate
+LDD RTA was removed.
+% NOTE for the authors: the |Vth| ~ 0.8 V and Ion ~ 80 uA/um figures come from
+% report/report1.txt. If you still have the plot of that run, add it here.
+
+\section{Iteration 4 -- controlling the lateral diffusion}
+A higher LDD dose increases the amount of boron that diffuses laterally and
+worsens DIBL and the off-current; moreover the final RTA of 2\,s was still the
+dominant contribution to the thermal budget. In this iteration
+\emph{all} the parameters that control the lateral extension of the
+p-type regions were reduced:
+\begin{itemize}
+  \item LDD dose $2.5\times10^{13}\rightarrow10^{13}$\,cm$^{-2}$ and energy
+        $0.5\rightarrow0.3$\,keV (shallower profile and smaller lateral
+        straggle, profile fully contained in the 10\,nm film);
+  \item S/D energy $1\rightarrow0.7$\,keV;
+  \item final RTA $2\,\mathrm{s}\rightarrow50$\,ms (spike anneal), i.e.\ a
+        total budget of only 0.1\,s at 1050\,$^\circ$C.
+\end{itemize}
+
+\section{Iteration 5 -- final LDD dose}
+The LDD dose was further reduced to $5\times10^{12}$\,cm$^{-2}$, i.e.\ back to
+the value of the initial proposal. With the shorter anneals and the lower
+energy, this dose gives an extension that overlaps the gate by
+$\approx\latdiff$\,nm per side, leaving an n-type channel of
+$\approx\leffval$\,nm (\cref{fig:proc-final}). This was considered the best
+compromise between a wide enough channel region (low leakage, acceptable
+DIBL) and a sufficient gate/extension overlap (low access resistance).
+
+\section{Iterations 6--7 -- calibration of the gate work function}
+Finally the work function of the tungsten gate was set explicitly in
+\file{sdevice\_des.cmd}. A value of 4.95\,eV was tested first, with the aim of
+reducing $|\Vth|$ and increasing $\Ion$. However, according to the estimate of
+\cref{pp:vth}, a $+0.2$\,eV shift of $\PhiM$ moves $\Vth$ by about $+0.2$\,V,
+towards a normally-on device: with $SS\approx80$\,mV/dec this corresponds to an
+increase of $\Ioff$ of more than two decades, which would break the
+$\Ion/\Ioff\geq10^4$ requirement. The final value was therefore set to
+\textbf{4.75\,eV}, the value of the initial design, using the
+\verb|MetalWorkfunction(Workfunction = 4.75)| syntax.
+% NOTE for the authors: if you have the ID-VG curve obtained with 4.95 eV, add it
+% (it is a strong additional analysis). Please double-check that this reasoning
+% matches what you observed.
+
+\begin{keybox}[Lesson learned.]
+For a 40\,nm FD-SOI device the critical process knob is the
+\emph{thermal budget}: the anneals of the 180\,nm Lab~1 flow had to be reduced
+by more than two orders of magnitude (15.1\,s $\rightarrow$ 0.1\,s) and the
+implant energies scaled to sub-keV values to keep the junctions $\approx\latdiff$\,nm
+inside the gate edges. Once the channel length was under control, $\Vth$ was
+set with the gate work function.
+\end{keybox}

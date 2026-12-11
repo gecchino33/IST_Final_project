@@ -1,0 +1,82 @@
+% =====================================================================
+\chapter{Discussion}
+\label{sec:discussion}
+
+\section{Short-channel effects}
+
+The subthreshold swing ($\approx\sslin$--$\sssat$\,mV/dec) is about 30\,\%
+larger than the ideal value of $\approx61$\,mV/dec of a fully-depleted film,
+and the DIBL is $\approx\dibl$\,mV/V. Both are within the targets of the initial
+proposal ($<100$\,mV/dec and $<100$\,mV/V) but indicate a moderate short-channel
+effect. This is consistent with the electrostatic analysis of \cref{pp:cox}:
+the metallurgical channel length ($\approx\leffval$\,nm) is only about
+$4\lambda$, where $\lambda\approx6.7$\,nm is the natural length of the
+$\tSi = 10$\,nm / $\tox = 1.5$\,nm structure. The drain field therefore
+penetrates the channel and lowers the source--channel barrier, which also
+explains why $SS_\mathrm{sat} > SS_\mathrm{lin}$. In addition, the 50\,nm BOX
+offers a path for the drain field lines towards the back of the film
+(fringing through the BOX), a known contributor to DIBL in FD-SOI with thick
+BOX.
+
+\section{Off-current}
+
+$\Ioff\approx\ioffsat$\,nA/$\mu$m at $|\VDS| = 1$\,V is relatively high
+for a low-power device, although the ratio $\Ion/\Ioff$ satisfies the
+specification. The off-current is set by the combination of a small $|\Vth|$
+at high drain bias ($V_\mathrm{th,sat}\approx\vthsat$\,V), of the
+subthreshold swing and of DIBL: with $SS\approx\sssat$\,mV/dec, $\Ioff$ is
+roughly $|V_\mathrm{th,sat}|/SS\approx2.3$ decades below $I_\mathrm{crit}$,
+in agreement with the simulation. This explains why a larger work function
+(iteration~6) was discarded.
+
+\section{On-current and series resistance}
+
+The transconductance of both curves decreases at high $|\VGS|$
+(\cref{fig:idvg}): the linear-region current tends to saturate around
+$70\,\mu$A/$\mu$m. Two mechanisms contribute: the mobility degradation due
+to the high vertical field (\texttt{Enormal} model, $\tox = 1.5$\,nm) and the
+access resistance of the 10\,nm thick, lightly doped p$^-$ extensions
+(only $5\times10^{12}$\,cm$^{-2}$), whose ohmic drop reduces the effective
+$|\VGS|$ and $|\VDS|$. This is the price paid to keep the lateral diffusion
+small (\cref{sec:iterations}).
+
+\begin{guideline}[ADDITIONAL ANALYSES -- up to +20\,\% of the mark]
+The project description asks to \emph{investigate} unexpected results by
+plotting internal quantities, and rewards additional analyses. The files
+\file{IDVG\_lin\_*\_des.tdr}, \file{IDVG\_sat\_*\_des.tdr} and \file{IDVD\_on\_*\_des.tdr}
+(saved at the end of each sweep) and \file{equil\_*\_des.tdr} already contain all the
+fields listed in the \texttt{Plot} section. Suggested figures (Sentaurus Visual,
+zoom on the film, high resolution):
+\begin{enumerate}
+  \item \textbf{hole density} in the ON state, lin vs.\ sat (channel pinch-off near the drain);
+  \item \textbf{valence-band energy} along a horizontal cut at $x\approx1$\,nm
+        at $\VDS = -0.05$ and $-1$\,V, $\VGS = 0$: direct visualisation of DIBL
+        (barrier lowering);
+  \item \textbf{electric field} (parallel and normal components) and
+        \textbf{hole mobility} in the ON state: supports the discussion on
+        $\Ion$ and series resistance;
+  \item \textbf{space charge} at equilibrium: shows that the film is fully depleted;
+  \item ID--VG with $\PhiM = 4.95$\,eV vs.\ 4.75\,eV (if available): quantitative
+        support of iteration~6--7;
+  \item effect of a back-gate (substrate) bias, e.g.\ $V_\mathrm{sub} = \pm1$\,V,
+        on $\Vth$ (body factor of FD-SOI).
+\end{enumerate}
+For each figure add one paragraph of comment. Then delete this box.
+\end{guideline}
+
+\section{Possible improvements}
+
+\begin{itemize}
+  \item \textbf{Thinner film} ($\tSi\approx6$--$7$\,nm) or a high-$k$ gate dielectric
+    (lower EOT): smaller $\lambda$, better $SS$ and DIBL~\cite{lez18}.
+  \item \textbf{Thin BOX with ground plane} (UTBB-FD-SOI, $\tBOX\approx20$--$25$\,nm):
+    reduces the fringing field through the BOX and enables back-bias $\Vth$ tuning.
+  \item \textbf{Raised source/drain} (selective epitaxy) and \textbf{silicide}
+    contacts: reduce the access resistance of the thin film without increasing
+    the lateral diffusion.
+  \item \textbf{Laser/flash annealing} (sub-ms) to activate higher LDD doses
+    with negligible diffusion.
+  \item \textbf{Full replacement-metal-gate flow} with a p-type work-function metal
+    (e.g.\ TiN-based stacks) for a real implementation of the $\PhiM = 4.75$\,eV
+    gate~\cite{lez14}.
+\end{itemize}

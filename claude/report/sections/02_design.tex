@@ -1,0 +1,376 @@
+% =====================================================================
+\chapter{Phase 1 -- Pen-and-paper design}
+\label{sec:design}
+
+This chapter presents the architecture of the device, the choice of every
+geometrical and physical parameter and the first-order analytical estimates
+that were used to size the transistor before running any simulation. For each
+parameter, the initially proposed value and the final value adopted in the
+command files are reported; the reasons for the differences are discussed in
+\cref{sec:iterations}.
+
+% ---------------------------------------------------------------------
+\section{Choice of the architecture}
+
+A \textbf{planar fully-depleted SOI} (FD-SOI, also called UTB-SOI)
+architecture was chosen. At $\Lg = 40$\,nm a bulk planar device would need
+strong channel doping, halo pockets and retrograde wells to keep
+short-channel effects (SCE) under control~\cite{lez03}. In an FD-SOI device, instead,
+the silicon film is so thin that it is completely depleted by the gate,
+and the electrostatic integrity is guaranteed mainly by the \emph{geometry}
+(thin $\tSi$, thin $\tox$) rather than by the doping~\cite{lez03}. The main
+consequences are:
+
+\begin{itemize}
+  \item the leakage paths deep in the substrate are cut by the BOX, which
+        also removes the source/drain-to-body junction capacitance;
+  \item the channel can be left almost \emph{undoped}: this increases the
+        hole mobility (less ionised-impurity scattering)~\cite{lez16} and
+        removes the random-dopant fluctuation of $\Vth$;
+  \item since the body doping no longer sets the threshold, $\Vth$ must be
+        adjusted with the \emph{work function of the gate} $\PhiM$, which
+        naturally leads to a metal gate~\cite{lez14,lez18};
+  \item halo/pocket implants and the deep p-well/anti-punch-through implants
+        of the Lab~1 bulk flow become unnecessary and were removed.
+\end{itemize}
+
+The p-channel polarity is obtained by inverting all the dopant species with
+respect to the Lab~1 nMOS: an n-type (phosphorus) body and boron-doped
+p$^-$ extensions and p$^+$ source/drain~\cite{lez12}.
+
+% ---------------------------------------------------------------------
+\section{Device structure and geometry}
+
+\Cref{fig:schematic} shows the designed cross-section and
+\cref{tab:geometry} lists the geometrical parameters.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=0.75cm,y=0.85cm,font=\sffamily\footnotesize]
+  % ---- colours
+  \colorlet{csub}{gray!25}
+  \colorlet{cbox}{orange!25!brown!35}
+  \colorlet{cpp}{red!65}
+  \colorlet{cldd}{red!30}
+  \colorlet{cbody}{cyan!20}
+  \colorlet{cw}{violet!25}
+  \colorlet{cnit}{orange!70}
+  \colorlet{cal}{blue!35!gray!70}
+  \colorlet{cox}{yellow!60!orange}
+  % ---- handle wafer (broken) and BOX
+  \fill[csub] (0,0) rectangle (16,1.5);
+  \draw (0,0) -- (0,1.5) (16,0) -- (16,1.5);
+  \draw[decorate,decoration={zigzag,segment length=6,amplitude=1.5}] (0,0) -- (16,0);
+  \node at (8,0.75) {n-Si handle wafer \quad (P, $10^{15}$\,cm$^{-3}$, 400\,nm)};
+  \fill[cbox] (0,1.5) rectangle (16,2.5);
+  \node at (12.4,2.0) {Buried oxide (BOX) \quad \ce{SiO2}, 50\,nm};
+  % ---- Si film
+  \fill[cpp]   (0,2.5)    rectangle (5.6,3.3);
+  \fill[cpp]   (10.4,2.5) rectangle (16,3.3);
+  \fill[cldd]  (5.6,2.5)  rectangle (6.96,3.3);
+  \fill[cldd]  (9.04,2.5) rectangle (10.4,3.3);
+  \fill[cbody] (6.96,2.5) rectangle (9.04,3.3);
+  \node at (2.8,2.9) {p$^+$ source};
+  \node at (13.2,2.9) {p$^+$ drain};
+  \node at (8,2.9) {n body};
+  \node[font=\sffamily\tiny] at (6.28,2.9) {p$^-$};
+  \node[font=\sffamily\tiny] at (9.72,2.9) {p$^-$};
+  \draw (0,1.5) rectangle (16,3.3);
+  \draw (0,2.5) -- (16,2.5);
+  % ---- gate stack
+  \fill[cox] (5.6,3.3) rectangle (10.4,3.42);
+  \fill[cw]  (6.4,3.42) rectangle (9.6,5.4);
+  \draw (6.4,3.42) rectangle (9.6,5.4);
+  \node at (8,4.45) {\ce{W} gate};
+  % ---- spacers
+  \fill[cnit] (5.6,3.42) -- (6.4,3.42) -- (6.4,5.2) .. controls (5.75,5.1) and (5.6,4.6) .. (5.6,3.42) -- cycle;
+  \fill[cnit] (10.4,3.42) -- (9.6,3.42) -- (9.6,5.2) .. controls (10.25,5.1) and (10.4,4.6) .. (10.4,3.42) -- cycle;
+  \node[rotate=90,font=\sffamily\tiny] at (6.0,4.3) {\ce{Si3N4}};
+  \node[rotate=90,font=\sffamily\tiny] at (10.0,4.3) {\ce{Si3N4}};
+  % ---- contacts
+  \fill[cal] (0,3.3) rectangle (4,4.4);
+  \fill[cal] (12,3.3) rectangle (16,4.4);
+  \fill[cal] (6.56,5.4) rectangle (9.44,6.0);
+  \node[white] at (2,3.85) {Al -- S};
+  \node[white] at (14,3.85) {Al -- D};
+  \node[white] at (8,5.7) {Al -- G};
+  % ---- dimensions
+  \draw[{Latex[length=1.6mm]}-{Latex[length=1.6mm]}] (6.4,6.35) -- node[above]{$\Lg = 40$\,nm} (9.6,6.35);
+  \draw[densely dotted] (6.4,5.4) -- (6.4,6.45) (9.6,5.4) -- (9.6,6.45);
+  \draw[{Latex[length=1.4mm]}-{Latex[length=1.4mm]}] (16.35,2.5) -- node[right]{$\tSi = 10$\,nm} (16.35,3.3);
+  \draw[{Latex[length=1.4mm]}-{Latex[length=1.4mm]}] (16.35,1.5) -- node[right]{$\tBOX = 50$\,nm} (16.35,2.5);
+  \draw[{Latex[length=1.4mm]}-{Latex[length=1.4mm]}] (11.0,3.42) -- node[right,font=\sffamily\tiny]{50\,nm} (11.0,5.4);
+  \draw[densely dotted] (9.6,5.4) -- (11.1,5.4);
+  \draw[-{Latex[length=1.4mm]}] (3.6,5.2) node[left,font=\sffamily\tiny]{$\tox = 1.5$\,nm} -- (5.75,3.37);
+  \draw[{Latex[length=1.4mm]}-{Latex[length=1.4mm]}] (9.6,6.95) -- node[above,font=\sffamily\tiny]{10\,nm} (10.4,6.95);
+  \draw[densely dotted] (10.4,5.0) -- (10.4,7.05);
+  \draw[{Latex[length=1.4mm]}-{Latex[length=1.4mm]}] (0,-0.45) -- node[below]{200\,nm (simulation domain)} (16,-0.45);
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror}] (6.4,2.4) -- node[below=3pt,font=\sffamily\tiny]{$\approx\latdiff$\,nm} (6.96,2.4);
+\end{tikzpicture}
+\caption{Designed cross-section of the FD-SOI pMOSFET (not to scale). The
+p$^-$ extensions extend $\approx\latdiff$\,nm under each gate edge, so that the
+metallurgical channel length is $\Leff\approx\leffval$\,nm.}
+\label{fig:schematic}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Geometrical parameters: initial proposal and final value used in
+\file{sprocess\_fps.cmd}.}
+\label{tab:geometry}
+\small
+\begin{tabularx}{\textwidth}{@{}l c c X@{}}
+\toprule
+\textbf{Parameter} & \textbf{Initial} & \textbf{Final} & \textbf{Motivation} \\
+\midrule
+Gate length $\Lg$            & 40\,nm   & 40\,nm   & Assigned (half mask \file{right=20<nm>}, then mirrored). \\
+Si film $\tSi$                & 10\,nm   & 10\,nm   & $\Lg/\tSi = 4$: film fully depleted, good SCE control; thinner than the 12\,nm of the reference figure~\cite{projdesc}. \\
+BOX $\tBOX$                   & 50\,nm   & 50\,nm   & As in the reference structure~\cite{projdesc}; isolates the film from the handle wafer. \\
+Gate oxide $\tox$             & 1.5\,nm  & 1.5\,nm  & High $\Cox$ for strong gate control~\cite{lez11}; \emph{deposited}, so that no Si of the 10\,nm film is consumed. \\
+Gate height                   & 50\,nm   & 50\,nm   & Value of the reference figure~\cite{projdesc}. \\
+Spacer width                  & 10\,nm   & 10\,nm   & \ce{Si3N4}; offsets the p$^+$ implant from the gate edge~\cite{lez13}. \\
+Handle wafer / domain width   & 400 / 200\,nm & 400 / 200\,nm & Reference section~\cite{projdesc}; half-structure (100\,nm) simulated and mirrored. \\
+S/D contact opening           & --       & $|y| \geq 50$\,nm & Al contacts far enough from the spacers to avoid shorts with the gate. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------------
+\section{Doping and materials}
+
+\begin{table}[!htbp]
+\centering
+\caption{Doping and material choices.}
+\label{tab:doping}
+\small
+\begin{tabularx}{\textwidth}{@{}l p{2.9cm} p{3.1cm} X@{}}
+\toprule
+\textbf{Region} & \textbf{Initial proposal} & \textbf{Final} & \textbf{Motivation} \\
+\midrule
+Body (Si film) & P, $10^{17}$\,cm$^{-3}$ & P, $10^{15}$\,cm$^{-3}$ & Film fully depleted in both cases; the depletion charge is negligible (see \cref{pp:depletion}), so lower doping only improves mobility and variability. \\
+Handle wafer   & P, $10^{15}$\,cm$^{-3}$ & P, $10^{15}$\,cm$^{-3}$ & Same \file{init} as Lab~1; electrically isolated by the BOX. \\
+p$^-$ LDD      & B, $\approx5\times10^{18}$\,cm$^{-3}$ (target) & B, $5\times10^{12}$\,cm$^{-2}$, 0.3\,keV & Grades the drain field~\cite{lez13}; very low energy to stay inside the film. \\
+p$^+$ S/D      & B, $\approx10^{20}$\,cm$^{-3}$ (target) & B, $10^{14}$\,cm$^{-2}$, 0.7\,keV & Low contact and series resistance. \\
+Gate           & idealised metal & tungsten, $\PhiM = 4.75$\,eV & No poly-depletion; $\Vth$ tuned via $\PhiM$~\cite{lez14,lez18}. \\
+Spacers        & \ce{Si3N4} & \ce{Si3N4} & Standard spacer material, etch selectivity vs.\ \ce{SiO2}~\cite{lez07}. \\
+Contacts       & --  & Al & As in Lab~1. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Why a metal gate.}
+A polysilicon gate (as in Lab~1) was used in the very first version of the
+flow and replaced by \textbf{tungsten}. A doped poly gate develops a depletion
+layer at the gate/oxide interface (poly-depletion) which adds a capacitance in
+series with $\Cox$: with $\tox = 1.5$\,nm this effect is a large fraction of
+the total gate capacitance. Moreover, in the Lab~1 flow the poly gate requires
+a re-oxidation step, which in our case would consume part of the 10\,nm silicon
+film. Finally, since the body is almost intrinsic, the threshold is set by the
+gate work function, which with a metal is a single, well-defined
+parameter~\cite{lez14,lez18}.
+
+\paragraph{Why $\PhiM = 4.75$\,eV.}
+For a pMOS a work function close to the valence band edge ($\approx5.17$\,eV)
+gives a small $|\Vth|$, whereas a mid-gap value ($\approx4.6$\,eV) gives a large
+$|\Vth|$. The value $4.75$\,eV was chosen in the initial design as a
+compromise between a sufficiently large $|\Vth|$ (low $\Ioff$) and a reasonable
+overdrive $|\VGS-\Vth|$ (high $\Ion$); the estimate of \cref{pp:vth} gives
+$\Vth\approx-0.16$\,V and the simulation confirmed a negative threshold in the
+$-0.2$/$-0.3$\,V range.
+
+% ---------------------------------------------------------------------
+\section{Implantation and thermal budget design}
+
+The main process constraint of this device is the \textbf{10\,nm silicon film}:
+\begin{itemize}
+  \item the implanted boron profile (projected range $R_p$ plus a few
+        straggles $\Delta R_p$) must be contained in the film, otherwise
+        dopants are lost in the BOX; this requires \textbf{sub-keV} boron
+        energies;
+  \item the lateral diffusion of boron during the annealing steps must be
+        a small fraction of the half gate length ($20$\,nm), otherwise the
+        source and drain extensions merge under the gate (punch-through,
+        $\Ion/\Ioff \to 1$); this requires a \textbf{very small thermal budget}
+        (spike/flash-like RTA)~\cite{lez07}.
+\end{itemize}
+The design target that was finally reached is a lateral encroachment of
+about $\latdiff$\,nm per side, i.e.\ an n-type channel region about
+$\leffval$\,nm long under the $40$\,nm gate.
+
+% ---------------------------------------------------------------------
+\section{Analytical estimates (pen and paper)}
+\label{sec:pp}
+
+\begin{guideline}[PEN \& PAPER -- how to fill this section]
+This is the part that the project description asks to do \emph{by hand}
+(penalty up to 10\,\% if missing). Two options:
+\begin{enumerate}
+  \item \textbf{Scanned sheets}: put the scans in \file{figures/handwritten/}
+        (e.g.\ \file{pp\_1.jpg}, \file{pp\_2.jpg}) and uncomment the
+        \verb|\includegraphics| lines in the figure environment at the end of this section;
+  \item \textbf{Typed}: replace each red box below with the equations and
+        numbers.
+\end{enumerate}
+Each box lists \emph{what to compute}, the \emph{formulas} and some
+\emph{reference values} (computed with $T = 300$\,K, $n_i = 10^{10}$\,cm$^{-3}$,
+$\varepsilon_\mathrm{Si} = 11.7\varepsilon_0$, $\varepsilon_\mathrm{ox} = 3.9\varepsilon_0$,
+$\chi_\mathrm{Si} = 4.05$\,eV, $E_g = 1.12$\,eV) so that you can check your
+own results. Always write the units.
+\end{guideline}
+
+\subsection{Gate capacitance and electrostatic integrity}
+\label{pp:cox}
+
+\begin{guideline}[PEN \& PAPER 1 -- oxide capacitance and natural length]
+\textbf{Compute:}
+\begin{itemize}
+  \item $\Cox = \varepsilon_\mathrm{ox}/\tox$ \quad (ref.: $\approx2.30\,\mu$F/cm$^2$ = $23$\,fF/$\mu$m$^2$);
+  \item the SOI natural length
+        $\lambda = \sqrt{\dfrac{\varepsilon_\mathrm{Si}}{\varepsilon_\mathrm{ox}}\,\tSi\,\tox}$
+        \quad (ref.: $\approx6.7$\,nm);
+  \item the ratios $\Lg/\tSi = 4$, $\Lg/\lambda \approx 6$ and
+        $\Leff/\lambda \approx 3.9$.
+\end{itemize}
+\textbf{Comment:} a common rule of thumb is $\Leff \gtrsim 5$--$6\,\lambda$ for
+negligible SCE; with $\Leff \approx 26$\,nm we expect a moderate degradation of
+$SS$ and DIBL (this is consistent with the simulated results of
+\cref{sec:electrical}). Mention that a thinner film or a high-$k$ dielectric
+would reduce $\lambda$.
+\end{guideline}
+
+\subsection{Full depletion of the body}
+\label{pp:depletion}
+
+\begin{guideline}[PEN \& PAPER 2 -- is the film fully depleted?]
+\textbf{Compute} for $N_D = 10^{17}$\,cm$^{-3}$ (initial) and
+$N_D = 10^{15}$\,cm$^{-3}$ (final):
+\begin{itemize}
+  \item $\phi_F = \dfrac{kT}{q}\ln\dfrac{N_D}{n_i}$ \quad (ref.: $0.417$\,V and $0.298$\,V);
+  \item $W_{d,\max} = \sqrt{\dfrac{2\varepsilon_\mathrm{Si}\,(2\phi_F)}{qN_D}}$
+        \quad (ref.: $\approx104$\,nm and $\approx0.88\,\mu$m);
+  \item depletion charge of the whole film $|Q_\mathrm{dep}| = qN_D\tSi$ and
+        $|Q_\mathrm{dep}|/\Cox$ \quad (ref.: $\approx7$\,mV and $\approx0.07$\,mV).
+\end{itemize}
+\textbf{Conclusion to write:} $W_{d,\max} \gg \tSi = 10$\,nm in both cases
+$\Rightarrow$ the film is fully depleted; the body charge shifts $\Vth$ by a
+few mV at most, so the body doping can be reduced to $10^{15}$\,cm$^{-3}$
+without losing threshold control, gaining mobility.
+\end{guideline}
+
+\subsection{Flat-band and threshold voltage}
+\label{pp:vth}
+
+\begin{guideline}[PEN \& PAPER 3 -- choice of $\PhiM$ and $\Vth$ estimate]
+\textbf{Compute:}
+\begin{itemize}
+  \item semiconductor work function of the n-type body
+        $\Phi_S = \chi + \dfrac{E_g}{2q} - \phi_F$ \quad (ref.: $\approx4.31$\,V);
+  \item $V_\mathrm{FB} = \PhiM - \Phi_S$ (neglect oxide charges) \quad
+        (ref.: $+0.44$\,V for $\PhiM = 4.75$\,eV);
+  \item first-order threshold
+        $V_\mathrm{th,p} \approx V_\mathrm{FB} - 2\phi_F - |Q_\mathrm{dep}|/\Cox$
+        \quad (ref.: $\approx-0.16$\,V);
+  \item repeat for $\PhiM = 4.95$\,eV (ref.: $\approx+0.04$\,V, i.e.\ a
+        \emph{normally-on} pMOS) and for a mid-gap metal $\PhiM\approx4.6$\,eV
+        (ref.: $\approx-0.31$\,V).
+\end{itemize}
+\textbf{Comment:} this bulk formula is only a first estimate for an FD film
+(the potential is almost uniform in the film and the back interface is
+coupled to the substrate through the BOX). It explains why $\PhiM = 4.75$\,eV
+is a good choice and why $4.95$\,eV was discarded (see \cref{sec:iterations}).
+\end{guideline}
+
+\subsection{Implant energies and doses}
+\label{pp:implant}
+
+\begin{guideline}[PEN \& PAPER 4 -- implant range vs.\ film thickness]
+\textbf{Compute / look up} (LSS or SRIM tables for B in Si):
+\begin{itemize}
+  \item $R_p$ and $\Delta R_p$ for 0.3\,keV (LDD), 0.7\,keV (S/D) and the
+        initial 0.5 and 1\,keV. Order of magnitude: $R_p\approx2$--$5$\,nm,
+        $\Delta R_p\approx1.5$--$3.5$\,nm in this range \emph{(verify with tables)};
+  \item peak concentration of a Gaussian profile
+        $N_p = \dfrac{Q}{\sqrt{2\pi}\,\Delta R_p}$\,:
+        LDD $Q = 5\times10^{12}$\,cm$^{-2}$ $\Rightarrow$ $N_p\sim10^{19}$\,cm$^{-3}$;
+        S/D $Q = 10^{14}$\,cm$^{-2}$ $\Rightarrow$ $N_p\sim10^{20}$\,cm$^{-3}$;
+  \item check that $R_p + 2\Delta R_p < \tSi = 10$\,nm.
+\end{itemize}
+\textbf{Compare} with the simulation: max active concentration
+$\approx1.1\times10^{19}$\,cm$^{-3}$ after the LDD step and
+$\approx1.3\times10^{20}$\,cm$^{-3}$ after the p$^+$ implant (colour legends of
+\cref{fig:proc-ldd,fig:proc-sd}). Explain the difference between dose
+(cm$^{-2}$) and concentration (cm$^{-3}$).
+\end{guideline}
+
+\subsection{Thermal budget and lateral diffusion}
+\label{pp:diffusion}
+
+\begin{guideline}[PEN \& PAPER 5 -- diffusion length and effective channel length]
+\textbf{Compute:}
+\begin{itemize}
+  \item intrinsic diffusivity of boron at 1050\,$^\circ$C,
+        $D = D_0\exp(-E_a/kT)$ with $D_0\approx0.76$\,cm$^2$/s,
+        $E_a\approx3.46$\,eV \quad (ref.: $D\approx5\times10^{-14}$\,cm$^2$/s);
+  \item diffusion length $\sqrt{Dt}$ for the \emph{initial} budget
+        ($0.1+5+10 = 15.1$\,s, ref.: $\approx9$\,nm) and for the \emph{final}
+        one ($0.05+0.05 = 0.1$\,s, ref.: $\approx0.7$\,nm);
+  \item lateral diffusion $\approx$ (0.6--0.8)$\times$ vertical diffusion
+        (plus the lateral straggle of the implant) and
+        $\Leff = \Lg - 2\,\Delta L$.
+\end{itemize}
+\textbf{Comment:} the simulated encroachment ($\approx\latdiff$\,nm per side)
+is larger than the intrinsic estimate because \texttt{AdvancedCalibration}
+includes \emph{transient-enhanced diffusion} (TED) driven by the implant
+damage, which dominates short anneals. With the initial budget the
+two junctions would have merged under the 20\,nm half-gate.
+\end{guideline}
+
+\subsection{Expected subthreshold swing}
+
+\begin{guideline}[PEN \& PAPER 6 -- ideal $SS$ (optional but recommended)]
+$SS = \ln(10)\dfrac{kT}{q}\left(1+\dfrac{C_\mathrm{dep}}{\Cox}\right)$; for an FD-SOI
+film use $C_\mathrm{dep}\to\left(\dfrac{\varepsilon_\mathrm{Si}}{\tSi}\right)$ in series
+with $\left(\dfrac{\varepsilon_\mathrm{ox}}{\tBOX}\right)$ (body-factor of the BOX
+capacitance). Reference: ideal value $\approx61$\,mV/dec; the simulated
+$\approx\sslin$--$\sssat$\,mV/dec is larger because of SCE (\cref{pp:cox}).
+\end{guideline}
+
+% ------ scanned pages (uncomment when available) ---------------------
+% \begin{figure}[p]
+%   \centering
+%   \includegraphics[width=\textwidth]{figures/handwritten/pp_1.jpg}
+%   \caption{Pen-and-paper design, page 1.}
+%   \label{fig:pp1}
+% \end{figure}
+% \begin{figure}[p]
+%   \centering
+%   \includegraphics[width=\textwidth]{figures/handwritten/pp_2.jpg}
+%   \caption{Pen-and-paper design, page 2.}
+%   \label{fig:pp2}
+% \end{figure}
+
+% ---------------------------------------------------------------------
+\section{Summary of the design}
+
+\begin{table}[!htbp]
+\centering
+\caption{Summary of the final design parameters.}
+\label{tab:summary}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Device                         & planar FD-SOI pMOS \\
+$\Lg$ / $\Leff$ (metallurgical) & 40\,nm / $\approx\leffval$\,nm \\
+$\tSi$ / $\tBOX$ / $\tox$      & 10\,nm / 50\,nm / 1.5\,nm \\
+Gate                           & W, 50\,nm, $\PhiM = 4.75$\,eV \\
+Spacers                        & \ce{Si3N4}, 10\,nm \\
+Body / handle wafer            & P, $10^{15}$\,cm$^{-3}$ \\
+LDD implant                    & B, $5\times10^{12}$\,cm$^{-2}$, 0.3\,keV, tilt $0^\circ$ \\
+S/D implant                    & B, $10^{14}$\,cm$^{-2}$, 0.7\,keV, tilt $7^\circ$ \\
+Anneals                        & 1050\,$^\circ$C, 0.05\,s (after LDD) + 1050\,$^\circ$C, 0.05\,s (final) \\
+Supply / bias                  & $|\VDD| = \vddval$\,V, source and substrate grounded \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,45 @@
+% =====================================================================
+%  values.tex  --  ALL extracted figures of merit in ONE place
+% ---------------------------------------------------------------------
+%  The numbers below were read GRAPHICALLY from figures/electrical/Vgs_Id.png
+%  (log-scale ID-VG exported from Sentaurus Inspect). Expected accuracy:
+%  about +-10 mV on Vth, +-5 mV/dec on SS, +-10% on currents.
+%  >>> Before submitting, re-extract them from the .plt files
+%      (IDVG_VD0d05_n2_des.plt, IDVG_VD1d0_n2_des.plt) with Inspect and
+%      update ONLY this file: the whole report follows automatically. <<<
+% =====================================================================
+
+% ---- bias conditions --------------------------------------------------
+\newcommand{\vddval}{1.0}          % |VDD| used in sdevice_des.cmd  [V]
+\newcommand{\vdslin}{-0.05}        % linear-region drain bias       [V]
+\newcommand{\vdssat}{-1.0}         % saturation drain bias          [V]
+
+% ---- constant-current threshold criterion ----------------------------
+\newcommand{\icrit}{2.5}           % Icrit = 100 nA * W/L = 2.5 uA/um
+
+% ---- threshold voltage -------------------------------------------------
+\newcommand{\vthlin}{-0.28}        % Vth at VDS = -0.05 V            [V]
+\newcommand{\vthsat}{-0.20}        % Vth at VDS = -1.0 V             [V]
+
+% ---- subthreshold swing --------------------------------------------------
+\newcommand{\sslin}{78}            % SS at VDS = -0.05 V             [mV/dec]
+\newcommand{\sssat}{86}            % SS at VDS = -1.0 V              [mV/dec]
+
+% ---- DIBL ------------------------------------------------------------------
+\newcommand{\dibl}{84}             % |dVth/dVDS|                    [mV/V]
+
+% ---- currents (per um of width; 2D simulation, W = 1 um) -------------------
+\newcommand{\ionsat}{420}          % |ID| @ VGS = VDS = -1 V         [uA/um]
+\newcommand{\ioffsat}{12}          % |ID| @ VGS = 0, VDS = -1 V       [nA/um]
+\newcommand{\ionlin}{73}           % |ID| @ VGS = -1, VDS = -0.05 V  [uA/um]
+\newcommand{\iofflin}{1.25}        % |ID| @ VGS = 0, VDS = -0.05 V   [nA/um]
+\newcommand{\ionoff}{3.5}          % Ion/Ioff (sat)  = 3.5 x 10^4
+\newcommand{\ionofflin}{5.8}       % Ion/Ioff (lin)  = 5.8 x 10^4
+
+% ---- same figures if |VDD| = 0.8 V (initial design target) ----------------
+\newcommand{\ionsatEight}{280}     % |ID| @ VGS = VDS = -0.8 V      [uA/um]
+\newcommand{\ionoffEight}{2.3}     % Ion/Ioff = 2.3 x 10^4
+
+% ---- process-derived geometry ------------------------------------------------
+\newcommand{\latdiff}{7}           % lateral diffusion per side    [nm]
+\newcommand{\leffval}{26}          % Leff = Lg - 2*latdiff         [nm]

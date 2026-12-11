@@ -1,0 +1,287 @@
+% =====================================================================
+\chapter{Phase 2 -- Process simulation}
+\label{sec:process}
+
+The fabrication was simulated in 2D with \sprocess, using the Lab~1
+\file{sprocess\_fps.cmd}~\cite{lab1} as a template. As in the tutorial, only
+half of the device ($0 \le y \le 100$\,nm, $y=0$ at the gate centre) is
+simulated and the structure is mirrored at the end. The complete command
+file is reported in \cref{app:sprocess}.
+\emph{Note:} the structure file names (\file{n1\_NMOS*.tdr}) were kept as in the
+template to preserve the post-processing setup; they refer to the pMOS.
+
+\begin{guideline}[FIGURE QUALITY]
+The project description asks for \emph{readable, high-resolution} images.
+The current snapshots (\file{figures/process/}) are $\approx500$\,px wide.
+Re-export them from \textsc{Sentaurus Visual} at higher resolution (File
+$\rightarrow$ Export, $\geq$1500\,px, same zoom for all steps, NetActive with a
+symmetric log colour scale) and overwrite the files with the \emph{same name}:
+no change to the \LaTeX{} source is needed.
+\end{guideline}
+
+% ---------------------------------------------------------------------
+\section{Differences with respect to the Lab~1 flow}
+
+\begin{table}[htbp]
+\centering
+\caption{Lab~1 bulk nMOS flow vs.\ final FD-SOI pMOS flow.}
+\label{tab:lab1-vs-soi}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l X X@{}}
+\toprule
+\textbf{Step} & \textbf{Lab~1 (bulk nMOS, $\Lg=180$\,nm)} & \textbf{This work (FD-SOI pMOS, $\Lg=40$\,nm)} \\
+\midrule
+Substrate & bulk Si, 10\,$\mu$m, P $10^{15}$\,cm$^{-3}$ & Si 10\,nm / \ce{SiO2} 50\,nm / Si 400\,nm, P $10^{15}$\,cm$^{-3}$ \\
+Well / APT / $V_t$ implants & 3 B implants (200, 80, 25\,keV) + 1050\,$^\circ$C 10\,s & removed (FD body, $\Vth$ set by $\PhiM$) \\
+Gate oxide & thermal, 850\,$^\circ$C 10\,min in \ce{O2} & deposited, 1.5\,nm (no Si consumption) \\
+Gate & poly-Si 180\,nm, half-mask 90\,nm & W 50\,nm, half-mask 20\,nm \\
+Poly re-oxidation & 900\,$^\circ$C 10\,min & removed (would oxidise the thin film) \\
+LDD & As $4\times10^{14}$\,cm$^{-2}$, 10\,keV + 1050\,$^\circ$C 0.1\,s & B $5\times10^{12}$\,cm$^{-2}$, 0.3\,keV + 1050\,$^\circ$C 0.05\,s \\
+Halo & 4$\times$ B, $0.25\times10^{13}$\,cm$^{-2}$, 20\,keV, 30$^\circ$ & removed (not needed in FD-SOI) \\
+LDD/halo RTA & 1050\,$^\circ$C 5\,s & removed \\
+Spacer & \ce{Si3N4} 60\,nm & \ce{Si3N4} 10\,nm \\
+S/D implant & As $5\times10^{15}$\,cm$^{-2}$, 40\,keV, 7$^\circ$ & B $10^{14}$\,cm$^{-2}$, 0.7\,keV, 7$^\circ$ \\
+Final RTA & 1050\,$^\circ$C 10\,s & 1050\,$^\circ$C 0.05\,s \\
+Mesh & min.\ normal size 1\,nm & 0.5\,nm + refine boxes of 0.5\,nm in the film \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------------
+\section{Step-by-step description}
+
+\subsection{Mesh and SOI substrate}
+
+\begin{lstlisting}[numbers=none]
+line x location= 0.0     spacing= 1<nm>    tag= SiTop
+line x location= 10<nm>  spacing= 1<nm>    tag= BoxTop
+line x location= 60<nm>  spacing= 10.0<nm> tag= BoxBot
+line x location= 460<nm> spacing= 50.0<nm> tag= SiBottom
+region Silicon xlo= SiTop  xhi= BoxTop   ylo= Mid yhi= Right
+region Oxide   xlo= BoxTop xhi= BoxBot   ylo= Mid yhi= Right
+region Silicon xlo= BoxBot xhi= SiBottom ylo= Mid yhi= Right
+init concentration= 1.000e+15<cm-3> field= Phosphorus !DelayFullD
+\end{lstlisting}
+
+Instead of a single silicon region, three regions are declared: the 10\,nm
+silicon film, the 50\,nm BOX and the 400\,nm handle wafer. A 1\,nm vertical
+spacing is used in the film, where the junctions and the channel are formed,
+and the mesh is relaxed in the BOX and in the handle wafer, where only the
+electrostatics matters. The \file{init} command dopes the silicon with
+phosphorus at $10^{15}$\,cm$^{-3}$ (n-type body for a pMOS). The minimum
+normal mesh size for new layers was reduced from 1\,nm to 0.5\,nm to
+resolve the 1.5\,nm gate oxide.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/process/Plot_n1_NMOS_substrate0_fps.png}
+\caption{Initial SOI substrate (\file{NMOS\_substrate0}): 10\,nm Si film,
+50\,nm BOX (dark) and the top of the handle wafer.}
+\label{fig:proc-sub}
+\end{figure}
+
+\subsection{Gate stack}
+
+\begin{lstlisting}[numbers=none]
+deposit material= {Oxide}    type= isotropic   time= 1 rate= {0.0015}
+deposit material= {Tungsten} type= anisotropic time= 1 rate= {0.05}
+mask name= gate_mask left=-1 right= 20<nm>
+etch material= {Tungsten} type= anisotropic time= 1 rate= {0.055} mask= gate_mask
+etch material= {Oxide}    type= anisotropic time= 1 rate= {0.0045}
+\end{lstlisting}
+
+A 1.5\,nm \ce{SiO2} layer is \emph{deposited} rather than grown: a thermal
+oxidation consumes about $0.44\,\tox$ of silicon and, more importantly, the
+Lab~1 recipe (850\,$^\circ$C, 10\,min) would have produced a much thicker
+oxide. A 50\,nm tungsten layer is deposited and patterned with a half-mask of
+20\,nm, giving $\Lg = 40$\,nm after mirroring. As in Lab~1, the etch depths are
+slightly larger than the layer thicknesses (55\,nm for W, 4.5\,nm for the
+oxide) to avoid residues due to numerical round-off; the W gate acts as a mask
+for the oxide etch.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{0.49\textwidth}
+  \includegraphics[width=\linewidth]{figures/process/Plot_n1_NMOS1_fps.png}
+  \caption{W etch (\file{NMOS1}).}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}
+  \includegraphics[width=\linewidth]{figures/process/Plot_n1_NMOS2_fps.png}
+  \caption{Gate-oxide etch (\file{NMOS2}).}
+\end{subfigure}
+\caption{Definition of the W/\ce{SiO2} gate stack (half structure).}
+\label{fig:proc-gate}
+\end{figure}
+
+\subsection{p$^-$ LDD extensions}
+
+\begin{lstlisting}[numbers=none]
+refinebox Silicon min= {0.0 0.01} max= {0.01 0.05} xrefine= {0.0005 0.0005 0.0005} yrefine= {0.002 0.002 0.002} add
+grid remesh
+implant Boron dose= 5.000e+12<cm-2> energy= 0.3<keV> tilt= 0 rotation= 0
+diffuse temperature= 1050<C> time= 0.05<s> ; # Quick activation
+\end{lstlisting}
+
+A refinement box (0.5\,nm vertically, 2\,nm laterally) is placed in the film
+between $y = 10$ and $50$\,nm, i.e.\ around the gate edge where the extension
+junction forms. Boron is implanted at 0.3\,keV with no tilt, self-aligned to the
+gate, and activated by a 50\,ms spike anneal at 1050\,$^\circ$C. The
+dose of $5\times10^{12}$\,cm$^{-2}$ gives a peak active concentration of about
+$10^{19}$\,cm$^{-3}$ (\cref{fig:proc-ldd}b), slightly above the
+$5\times10^{18}$\,cm$^{-3}$ target. After this step the junction is located
+at $|y|\approx13$\,nm at the top interface, i.e.\ $\approx\latdiff$\,nm under the
+gate edge. The separate LDD RTA of the template (1050\,$^\circ$C, 5\,s) was
+removed (see \cref{sec:iterations}).
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{0.49\textwidth}
+  \includegraphics[width=\linewidth]{figures/process/Plot_n1_NMOS4_fps.png}
+  \caption{After LDD implant (\file{NMOS4}).}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}
+  \includegraphics[width=\linewidth]{figures/process/Plot_n1_NMOS5_fps.png}
+  \caption{After the 50\,ms activation (\file{NMOS5}), NetActive.}
+\end{subfigure}
+\caption{p$^-$ extension formation. In (b) red is the n-type body
+($+10^{15}$\,cm$^{-3}$) and blue the p-type extension (up to
+$\approx-1.1\times10^{19}$\,cm$^{-3}$).}
+\label{fig:proc-ldd}
+\end{figure}
+
+\subsection{Nitride spacers}
+
+\begin{lstlisting}[numbers=none]
+deposit material= {Nitride} type= isotropic   time= 1 rate= {0.01}
+etch    material= {Nitride} type= anisotropic time= 1 rate= {0.014} isotropic.overetch= 0.00166667
+\end{lstlisting}
+
+A 10\,nm conformal \ce{Si3N4} layer is deposited and etched back
+anisotropically with a 40\,\% over-etch (14\,nm), which leaves 10\,nm wide
+spacers on the gate sidewalls (\cref{fig:proc-spacer}). The isotropic
+over-etch component was scaled from the template proportionally to the new
+thickness. The spacer offsets the following p$^+$ implant by 10\,nm from the
+gate edge, so that the heavily doped region does not reach the channel.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{0.49\textwidth}
+  \includegraphics[width=\linewidth]{figures/process/Plot_n1_NMOS11_fps.png}
+  \caption{Nitride deposition (\file{NMOS11}).}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}
+  \includegraphics[width=\linewidth]{figures/process/Plot_n1_NMOS12_fps.png}
+  \caption{Spacer etch-back (\file{NMOS12}).}
+\end{subfigure}
+\caption{Formation of the 10\,nm \ce{Si3N4} spacers.}
+\label{fig:proc-spacer}
+\end{figure}
+
+\subsection{p$^+$ source/drain and final anneal}
+
+\begin{lstlisting}[numbers=none]
+refinebox Silicon min= {0.0 0.02} max= {0.01 0.1} xrefine= {0.0005 0.0005 0.0005} yrefine= {0.005 0.005 0.005} add
+grid remesh
+implant Boron dose= 1.000e+14<cm-2> energy= 0.7<keV> tilt= 7<degree> rotation= -90<degree>
+diffuse temperature= 1050<C> time= 0.05<s>
+\end{lstlisting}
+
+The source/drain are implanted with boron, $10^{14}$\,cm$^{-2}$ at 0.7\,keV.
+The $7^\circ$ tilt of the template was kept to reduce channelling; the
+energy is chosen so that the profile is contained in the 10\,nm film
+(\cref{pp:implant}). The dose was kept moderate ($10^{14}$ instead of the
+$5\times10^{15}$\,cm$^{-2}$ of Lab~1) because in a 10\,nm film a higher dose
+would exceed the solid solubility and would increase the lateral spread.
+The as-implanted peak is $\approx1.3\times10^{20}$\,cm$^{-3}$
+(\cref{fig:proc-sd}a). A final spike anneal (1050\,$^\circ$C, 50\,ms)
+activates the dopants; after it the active peak is
+$\approx6.6\times10^{19}$\,cm$^{-3}$ (\cref{fig:proc-sd}b).
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{0.49\textwidth}
+  \includegraphics[width=\linewidth]{figures/process/Plot_n1_NMOS14_fps.png}
+  \caption{p$^+$ implant (\file{NMOS14}).}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}
+  \includegraphics[width=\linewidth]{figures/process/Plot_n1_NMOS15_fps.png}
+  \caption{Final RTA (\file{NMOS15}).}
+\end{subfigure}
+\caption{p$^+$ source/drain formation and activation (NetActive).}
+\label{fig:proc-sd}
+\end{figure}
+
+\subsection{Contacts and final structure}
+
+\begin{lstlisting}[numbers=none]
+deposit material= {Aluminum} type= isotropic time= 1 rate= {0.03}
+mask name= contacts_mask left= 50<nm> right= 1.0<um>
+etch material= {Aluminum} type= anisotropic time= 1 rate= {0.25} mask= contacts_mask
+mask name= gate_mask2 left=-1 right= 18<nm> negative
+deposit material= {Aluminum} type= anisotropic time= 1 rate= {0.03} mask= gate_mask2
+transform reflect left
+\end{lstlisting}
+
+30\,nm of aluminium are deposited and patterned so that the source/drain
+contacts cover $|y|\geq50$\,nm, leaving a 20\,nm gap from the spacers; a
+second Al layer is deposited on top of the gate ($|y|<18$\,nm) to form the
+gate contact. The structure is then mirrored and the electrodes
+\file{source}, \file{drain}, \file{gate} and \file{substrate} (bottom of the
+handle wafer, i.e.\ back gate) are defined.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{0.32\textwidth}
+  \includegraphics[width=\linewidth]{figures/process/Plot_n1_NMOS16_fps.png}
+  \caption{Al deposition.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}
+  \includegraphics[width=\linewidth]{figures/process/Plot_n1_NMOS17_fps.png}
+  \caption{S/D contact etch.}
+\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}
+  \includegraphics[width=\linewidth]{figures/process/Plot_n1_NMOS18_fps.png}
+  \caption{Gate contact.}
+\end{subfigure}
+\caption{Contact formation (half structure).}
+\label{fig:proc-contacts}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/process/Plot_n1_presimulation_fps.png}
+\caption{Final mirrored structure used for the device simulation
+(\file{n1\_presimulation\_fps.tdr}), NetActive. The n-type region (red)
+under the gate is $\approx\leffval$\,nm long; the p$^-$ extensions (light blue)
+overlap the gate by $\approx\latdiff$\,nm per side; the p$^+$ regions (blue) are
+self-aligned to the spacers.}
+\label{fig:proc-final}
+\end{figure}
+
+\section{Doping profiles}
+
+\begin{guideline}[1D DOPING PROFILES -- figure to add]
+The command file already writes three 1D cuts:
+\file{n1\_NMOS\_channel.plx} ($y=0$), \file{n1\_NMOS\_ldd.plx}
+($y=25$\,nm) and \file{n1\_NMOS\_sd.plx} ($y=90$\,nm). The current
+\file{foto/Plot\_1.png} is unreadable (the legend covers the curves).
+Open the three \file{.plx} in \textsc{Inspect}, plot \texttt{BTotal},
+\texttt{NetActive} vs.\ depth on a \emph{log} y-axis ($|$NetActive$|$),
+restrict $x$ to 0--15\,nm so that the Si/BOX interface at 10\,nm is visible,
+and export as \file{figures/process/profiles\_vertical.png}.
+A lateral cut along $x = 1$\,nm (top of the film) is the best way to
+\emph{measure} the $\approx\latdiff$\,nm lateral diffusion: add it as
+\file{profiles\_lateral.png}. Then remove the placeholder below.
+Comment on: (i) the profiles are contained in the 10\,nm film (little B in the
+BOX), (ii) the junction position $|y|\approx13$\,nm, (iii) peak active vs.\
+total boron (activation).
+\end{guideline}
+
+\begin{figure}[htbp]
+\centering
+\placeholderfig[0.22\textheight]{Vertical (\file{profiles\_vertical.png}) and lateral
+(\file{profiles\_lateral.png}) doping profiles.\\
+Replace with \texttt{\textbackslash includegraphics}.}
+\caption{Doping profiles of the final structure.}
+\label{fig:profiles}
+\end{figure}

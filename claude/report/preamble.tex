@@ -1,0 +1,183 @@
+% =====================================================================
+%  preamble.tex  --  packages, layout and custom macros
+%  Style modelled on the IST "Laboratory 1: Sentaurus TCAD" handout:
+%  Computer Modern body, sans-serif chapter heads between rules,
+%  header "short title | Integrated Systems Technology | page",
+%  rounded code boxes, "Figure 1.1:" captions.
+% =====================================================================
+
+% ---------- encoding, fonts, language --------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% ---------- page layout ----------------------------------------------
+\usepackage[a4paper,top=3cm,bottom=3cm,left=3cm,right=3cm,headheight=14pt]{geometry}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+
+% ---------- maths, units, chemistry ----------------------------------
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\sisetup{
+  separate-uncertainty = true,
+  per-mode             = symbol,
+  range-phrase         = --,
+  exponent-product     = \times,
+}
+\usepackage[version=4]{mhchem}
+
+% ---------- graphics, tables, floats ---------------------------------
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,positioning,decorations.pathreplacing,decorations.pathmorphing}
+\usepackage[font=small,labelfont=bf,labelsep=colon]{caption}
+
+% ---------- colours (kept neutral, as in the Lab 1 handout) ----------
+\definecolor{accent}{HTML}{0B2545}     % PoliTo dark blue (used sparingly)
+\definecolor{accent2}{HTML}{555555}
+\definecolor{softgray}{HTML}{F4F4F4}
+\definecolor{guide}{HTML}{C0392B}      % red for guideline boxes
+\definecolor{guidebg}{HTML}{FDF2F1}
+\definecolor{codebg}{HTML}{FFFFFF}
+
+% ---------- headings ------------------------------------------------------
+\usepackage{titlesec}
+% Chapter head: double rule / CHAPTER N / rule / big sans title (centred)
+\titleformat{\chapter}[display]
+  {\normalfont\centering}
+  {\rule{\textwidth}{1.2pt}\\[-0.85em]\rule{\textwidth}{0.4pt}\\[1.2em]
+   {\sffamily\LARGE\MakeUppercase{\chaptertitlename}\ \thechapter}\\[0.6em]
+   \rule{\textwidth}{0.4pt}}
+  {1.4em}
+  {\sffamily\fontsize{24}{30}\selectfont}
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont\centering}
+  {}
+  {0pt}
+  {\rule{\textwidth}{1.2pt}\\[-0.85em]\rule{\textwidth}{0.4pt}\\[1.2em]\sffamily\fontsize{24}{30}\selectfont}
+  [\vspace{0.4em}\rule{\textwidth}{0.4pt}]
+\titlespacing*{\chapter}{0pt}{20pt}{30pt}
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+% Lab 1 uses bold upper-case headings for the lowest level
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{}{0pt}{\MakeUppercase}
+\titlespacing*{\subsubsection}{0pt}{1.2em}{0.4em}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+% ---------- header / footer (as in Lab 1) ------------------------------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\reportshorttitle}
+\fancyhead[C]{\small Integrated Systems Technology}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- lists -----------------------------------------------------
+\usepackage{enumitem}
+\setlist{itemsep=0.15em,topsep=0.3em}
+
+% ---------- boxes ------------------------------------------------------
+\usepackage[most]{tcolorbox}
+
+% Key-message box (normal report content), neutral gray
+\newtcolorbox{keybox}[1][]{
+  enhanced, breakable, colback=softgray, colframe=black!60,
+  boxrule=0.5pt, arc=3pt, left=8pt, right=8pt, top=5pt, bottom=5pt,
+  fonttitle=\bfseries, coltitle=black,
+  title={#1}, attach title to upper={\ \ }
+}
+
+% ---------------------------------------------------------------------
+%  GUIDELINE / PEN-AND-PAPER placeholders (red dashed boxes)
+%  Put \guidelinesfalse in main.tex to hide ALL of them at once
+%  (do it only after you have replaced them with your own material).
+% ---------------------------------------------------------------------
+\newif\ifguidelines
+\guidelinestrue
+
+\newtcolorbox{guidebox}[1][]{
+  enhanced, breakable, colback=guidebg, colframe=guide,
+  boxrule=0.6pt, arc=2pt,
+  borderline={0.6pt}{0pt}{guide,dashed},
+  fonttitle=\bfseries\small, coltitle=white,
+  title={$\blacktriangleright$\ #1}, fontupper=\small
+}
+\NewDocumentEnvironment{guideline}{O{TO DO -- replace before submission}}
+  {\ifguidelines\begin{guidebox}[#1]\else\setbox0\vbox\bgroup\fi}
+  {\ifguidelines\end{guidebox}\else\egroup\fi}
+
+% Placeholder frame for a figure that still has to be produced
+\newcommand{\placeholderfig}[2][0.42\textheight]{%
+  \fbox{\parbox[c][#1][c]{0.92\linewidth}{\centering\small\color{guide}%
+    PLACEHOLDER\\[0.4em]#2}}}
+
+% ---------- code listings: rounded boxes like the Lab 1 handout -----------
+\usepackage{listings}
+\lstdefinelanguage{sentaurus}{
+  sensitive=true,
+  morecomment=[l]{\#},
+  morestring=[b]",
+}
+\lstset{
+  language=sentaurus,
+  basicstyle=\ttfamily\small,
+  commentstyle=\ttfamily,
+  stringstyle=\ttfamily,
+  backgroundcolor=\color{codebg},
+  frame=single, frameround=tttt, rulecolor=\color{black!65},
+  framesep=8pt, framerule=0.8pt,
+  numbers=none,
+  breaklines=true, columns=fullflexible,
+  keepspaces=true, showstringspaces=false, tabsize=4,
+  xleftmargin=10pt, xrightmargin=10pt,
+  aboveskip=1em, belowskip=1em,
+  upquote=true, literate={°}{{$^\circ$}}1
+}
+% style for the full command files in the appendix
+\lstdefinestyle{fullfile}{
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left, numberstyle=\tiny\color{gray}, numbersep=12pt,
+  xleftmargin=22pt
+}
+
+% ---------- references, links ----------------------------------------
+\usepackage{hyperref}
+\hypersetup{pdftitle={pMOS FD-SOI transistor, Lg = 40 nm},
+  colorlinks=true, linkcolor=black, citecolor=black, urlcolor=accent}
+\usepackage[nameinlink,capitalise]{cleveref}
+
+% ---------- handy macros ----------------------------------------------
+\newcommand{\Lg}{L_\mathrm{g}}
+\newcommand{\Leff}{L_\mathrm{eff}}
+\newcommand{\tSi}{t_\mathrm{Si}}
+\newcommand{\tox}{t_\mathrm{ox}}
+\newcommand{\tBOX}{t_\mathrm{BOX}}
+\newcommand{\Vth}{V_\mathrm{th}}
+\newcommand{\VDS}{V_\mathrm{DS}}
+\newcommand{\VGS}{V_\mathrm{GS}}
+\newcommand{\VDD}{V_\mathrm{DD}}
+\newcommand{\ID}{I_\mathrm{D}}
+\newcommand{\Ion}{I_\mathrm{on}}
+\newcommand{\Ioff}{I_\mathrm{off}}
+\newcommand{\Cox}{C_\mathrm{ox}}
+\newcommand{\PhiM}{\Phi_\mathrm{M}}
+\newcommand{\sprocess}{\textsc{Sentaurus Process}}
+\newcommand{\sdevice}{\textsc{Sentaurus Device}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+% allow some extra stretch to avoid overfull lines with long file names
+\setlength{\emergencystretch}{2.5em}

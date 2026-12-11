@@ -1,0 +1,86 @@
+% =====================================================================
+%  IST Final Project -- pMOS FD-SOI transistor, Lg = 40 nm
+%  Compile with:  latexmk -pdf main.tex   (or pdflatex x2)
+% ---------------------------------------------------------------------
+%  Structure
+%    preamble.tex           packages, style, macros
+%    values.tex             ALL extracted figures of merit (edit here!)
+%    sections/*.tex         one file per chapter
+%    figures/process        SVISUAL snapshots of the process steps
+%    figures/electrical     ID-VG plots
+%    figures/handwritten    put the scans of the pen-and-paper design here
+%    code/                  copies of the command files (appendix)
+% ---------------------------------------------------------------------
+%  Red dashed boxes = guidelines / placeholders. When everything has been
+%  replaced, uncomment \guidelinesfalse below to hide any leftover box.
+% =====================================================================
+\documentclass[11pt,a4paper,oneside]{report}
+
+\newcommand{\reportshorttitle}{Final Project}
+\input{preamble}
+\input{values}
+
+% \guidelinesfalse   % <-- uncomment to hide all guideline boxes
+
+% ------------------- EDIT: group data --------------------------------
+\newcommand{\groupname}{Group XX}
+\newcommand{\authorlist}{%
+  Name Surname (s000000), Name Surname (s000000),\\
+  Name Surname (s000000)}
+\newcommand{\reportdate}{December 2026}
+% ---------------------------------------------------------------------
+
+\begin{document}
+
+% =========================== TITLE PAGE ===============================
+%  Layout copied from the Lab 1 handout: logo, course, title, authors, date
+\begin{titlepage}
+  \centering
+  \vspace*{0.5cm}
+  \includegraphics[width=0.42\textwidth]{figures/logo/polito_logo.pdf}
+
+  \vspace{3.2cm}
+  {\sffamily\fontsize{26}{32}\selectfont Integrated Systems Technology\par}
+
+  \vspace{2.6cm}
+  {\sffamily\LARGE\textbf{Final Project}: planar FD-SOI pMOSFET\par}
+  \vspace{0.6em}
+  {\sffamily\Large with a $40$\,nm physical gate length\par}
+  \vspace{0.6em}
+  {\large Design, \textsc{Sentaurus Process} fabrication and
+   \textsc{Sentaurus Device} verification\par}
+
+  \vfill
+  {\large \groupname\par}
+  \vspace{0.6em}
+  {\large \authorlist\par}
+
+  \vspace{2.2cm}
+  {\small Academic Year 2026/27 \quad -- \quad \reportdate\par}
+\end{titlepage}
+
+% =========================== FRONT MATTER =============================
+\pagenumbering{roman}
+\input{sections/00_abstract}
+
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+% =========================== BODY =====================================
+\input{sections/01_introduction}
+\input{sections/02_design}
+\input{sections/03_process}
+\input{sections/04_iterations}
+\input{sections/05_electrical}
+\input{sections/06_discussion}
+\input{sections/07_conclusions}
+
+% =========================== REFERENCES ===============================
+\input{sections/references}
+
+% =========================== APPENDIX =================================
+\appendix
+\input{sections/appendix_code}
+
+\end{document}

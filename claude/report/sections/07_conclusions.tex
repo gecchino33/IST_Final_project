@@ -1,0 +1,39 @@
+% =====================================================================
+\chapter{Conclusions}
+\label{sec:conclusions}
+
+A planar FD-SOI pMOSFET with the assigned physical gate length
+$\Lg = 40$\,nm was designed, fabricated in \sprocess{} and characterised in
+\sdevice. Starting from the Lab~1 bulk-nMOS flow, the process was converted to
+an SOI p-channel device (10\,nm Si film, 50\,nm BOX, deposited 1.5\,nm oxide,
+tungsten gate, boron extensions and source/drain) and then tuned iteratively.
+The decisive step was the reduction of the thermal budget from 15.1\,s to
+0.1\,s at 1050\,$^\circ$C, together with sub-keV implant energies, which limited
+the lateral encroachment of the p-type regions to $\approx\latdiff$\,nm per side.
+The threshold was then set with the gate work function ($\PhiM = 4.75$\,eV).
+
+All the specifications are met:
+\begin{enumerate}[label=(\Alph*)]
+  \item $\Lg = 40$\,nm, as assigned;
+  \item p-type SOI transistor with buried oxide;
+  \item working transistor with
+        $\Ion/\Ioff\approx\ionoff\times10^{4}\geq10^{4}$ at $|\VDD| = \vddval$\,V,
+        $V_\mathrm{th,sat}\approx\vthsat$\,V, $SS\approx\sslin$--$\sssat$\,mV/dec
+        and DIBL $\approx\dibl$\,mV/V.
+\end{enumerate}
+The residual short-channel effects and the access resistance of the thin
+extensions are the main limitations; thinner films, thinner BOX, raised
+source/drain and advanced annealing are the natural next steps.
+
+\vspace{1em}
+\begin{guideline}[SUBMISSION CHECKLIST]
+\begin{itemize}
+  \item[$\square$] group name, authors and student IDs on the title page (\file{main.tex});
+  \item[$\square$] pen-and-paper section completed (\cref{sec:pp});
+  \item[$\square$] high-resolution process snapshots, doping profiles and $\ID$--$\VDS$ figure;
+  \item[$\square$] figures of merit re-extracted with Inspect and updated in \file{values.tex};
+  \item[$\square$] additional analyses (\cref{sec:discussion});
+  \item[$\square$] ZIP with \file{sprocess\_fps.cmd} and \file{sdevice\_des.cmd};
+  \item[$\square$] uncomment \verb|\guidelinesfalse| in \file{main.tex} and recompile.
+\end{itemize}
+\end{guideline}
