@@ -42,6 +42,9 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc,patterns,positioning,decorations.pathreplacing,decorations.pathmorphing}
 \usepackage[font=small,labelfont=bf,labelsep=colon]{caption}
+% keep every figure/table inside its own (sub)section: a float can neither
+% drift into the next section nor appear above the heading of its section
+\usepackage[section,above,below]{placeins}
 
 % ---------- colours (kept neutral, as in the Lab 1 handout) ----------
 \definecolor{accent}{HTML}{0B2545}     % PoliTo dark blue (used sparingly)

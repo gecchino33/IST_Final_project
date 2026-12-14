@@ -1,0 +1,70 @@
+# ---------------------------------------------------------------
+# LaTeX: temporary build artifacts (the generated .pdf is KEPT)
+# ---------------------------------------------------------------
+*.aux
+*.lof
+*.lot
+*.toc
+*.out
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.synctex
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.nav
+*.snm
+*.vrb
+*.xdv
+*.dvi
+*.lol
+*.idx
+*.ilg
+*.ind
+*.glo
+*.gls
+*.glg
+*.ist
+*.acn
+*.acr
+*.alg
+*.loa
+*.thm
+*.tdo
+*.nlo
+*.nls
+*.figlist
+*.makefile
+*.auxlock
+*.pre
+*-blx.bib
+*.ptc
+*.mw
+_minted*/
+*.pyg
+*.upa
+*.upb
+*.listing
+*.soc
+pdfa.xmpi
+*.xmpdata
+build.log
+
+# never ignore the final documents...
+!*.pdf
+# ...except the intermediate PDFs created by epstopdf
+*-eps-converted-to.pdf
+
+# ---------------------------------------------------------------
+# OS / editor junk
+# ---------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+__pycache__/

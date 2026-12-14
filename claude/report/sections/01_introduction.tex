@@ -6,7 +6,7 @@
 
 The goal of the project is the \emph{design}, the \emph{fabrication} (simulated
 with \sprocess) and the \emph{verification} (electrical simulation with
-\sdevice) of a planar SOI transistor~\cite{projdesc}. The assignment of our
+\sdevice) of a planar SOI transistor~. The assignment of our
 group is:
 
 \begin{itemize}
@@ -16,47 +16,50 @@ group is:
 
 The device must satisfy the three mandatory specifications of the project
 description: (A) the gate length must be the assigned one, (B) the device must
-be of the assigned type and must have a buried oxide (BOX) under the silicon
-film, (C) the transistor must work, i.e.\ it must show an
+be of the assigned type (P-MOS) and must have a buried oxide (BOX) under the silicon
+film because it's a \textbf{Silicon-On-Insulator} mosfe, (C) the transistor must work, i.e.\ it must show an
 $\Ion/\Ioff$ ratio of at least $10^{4}$, as indicated by the IRDS
-roadmap~\cite{projdesc}. Moreover, the threshold voltage $\Vth$, the
+roadmap~. Also, the threshold voltage $\Vth$, the
 subthreshold swing $SS$ and the drain-induced barrier lowering (DIBL) must be
 extracted, stating the bias conditions, the extraction methods and the supply
 voltage.
 
-\section{Methodology}
+% //// rimosso perchè mi sembra inutile ////
 
-The work was organised in the three phases required by the
-assignment:
 
-\begin{enumerate}
-  \item \textbf{Pen-and-paper design} (\cref{sec:design}): choice of the
-    architecture, of the geometry, of the doping levels and of the gate work
-    function, supported by first-order analytical estimates.
-  \item \textbf{Process simulation} (\cref{sec:process}): the
-    \file{sprocess\_fps.cmd} of Lab~1 (bulk nMOS, $\Lg = 0.18\,\mu$m)~\cite{lab1}
-    was used as a template and modified to build the SOI stack, to invert all
-    the doping polarities and to scale every step to a $40$\,nm gate.
-    The process parameters were then tuned iteratively
-    (\cref{sec:iterations}), mainly to control the lateral diffusion of the
-    source/drain dopants under the gate.
-  \item \textbf{Electrical simulation} (\cref{sec:electrical}): the
-    \file{sdevice\_des.cmd} of Lab~1 was adapted to a p-channel device
-    (negative gate and drain biases) and used to compute the $\ID$--$\VGS$
-    transfer characteristics in the linear and in the saturation regions,
-    from which the figures of merit were extracted.
-\end{enumerate}
-
-All the design values that were assumed at the beginning of the project
-(initial proposal) were treated as \emph{starting points to be verified}
-by simulation; \cref{sec:iterations} reports how and why they were changed
-during the work, reconstructing the history from the version-control log of
-the command files.
-
-\begin{keybox}[Final result in one line.]
-A $40$\,nm planar FD-SOI pMOS with a W metal gate, $\tSi = 10$\,nm,
-$\tox = 1.5$\,nm and an undoped ($10^{15}$\,cm$^{-3}$) body was obtained;
-at $|\VDD| = \vddval$\,V it shows $\Ion \approx \ionsat\,\mu$A/$\mu$m,
-$\Ioff \approx \ioffsat$\,nA/$\mu$m and
-$\Ion/\Ioff \approx \ionoff\times10^{4} > 10^{4}$.
-\end{keybox}
+%\section{Methodology}
+%
+%The work was organised in the three phases required by the
+%assignment:
+%
+%\begin{enumerate}
+%  \item \textbf{Pen-and-paper design} (\cref{sec:design}): choice of the
+%    architecture, of the geometry, of the doping levels and of the gate work
+%    function, supported by first-order analytical estimates.
+%  \item \textbf{Process simulation} (\cref{sec:process}): the
+%    \file{sprocess\_fps.cmd} of Lab~1 (bulk nMOS, $\Lg = 0.18\,\mu$m)~\cite{lab1}
+%    was used as a template and modified to build the SOI stack, to invert all
+%    the doping polarities and to scale every step to a $40$\,nm gate.
+%    The process parameters were then tuned iteratively
+%    (\cref{sec:iterations}), mainly to control the lateral diffusion of the
+%    source/drain dopants under the gate.
+%  \item \textbf{Electrical simulation} (\cref{sec:electrical}): the
+%    \file{sdevice\_des.cmd} of Lab~1 was adapted to a p-channel device
+%    (negative gate and drain biases) and used to compute the $\ID$--$\VGS$
+%    transfer characteristics in the linear and in the saturation regions,
+%    from which the figures of merit were extracted.
+%\end{enumerate}
+%
+%All the design values that were assumed at the beginning of the project
+%(initial proposal) were treated as \emph{starting points to be verified}
+%by simulation; \cref{sec:iterations} reports how and why they were changed
+%during the work, reconstructing the history from the version-control log of
+%the command files.
+%
+%\begin{keybox}[Final result in one line.]
+%A $40$\,nm planar FD-SOI pMOS with a W metal gate, $\tSi = 10$\,nm,
+%$\tox = 1.5$\,nm and an undoped ($10^{15}$\,cm$^{-3}$) body was obtained;
+%at $|\VDD| = \vddval$\,V it shows $\Ion \approx \ionsat\,\mu$A/$\mu$m,
+%$\Ioff \approx \ioffsat$\,nA/$\mu$m and
+%$\Ion/\Ioff \approx \ionoff\times10^{4} > 10^{4}$.
+%\end{keybox}

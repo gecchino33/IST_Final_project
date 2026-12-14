@@ -2,41 +2,65 @@
 \chapter{Phase 1 -- Pen-and-paper design}
 \label{sec:design}
 
-This chapter presents the architecture of the device, the choice of every
-geometrical and physical parameter and the first-order analytical estimates
-that were used to size the transistor before running any simulation. For each
-parameter, the initially proposed value and the final value adopted in the
-command files are reported; the reasons for the differences are discussed in
-\cref{sec:iterations}.
+%This chapter presents the architecture of the device, the choice of every
+%geometrical and physical parameter and the first-order analytical estimates
+%that were used to size the transistor before running any simulation. For each
+%parameter, the initially proposed value and the final value adopted in the
+%command files are reported; the reasons for the differences are discussed in
+%\cref{sec:iterations}.
+
+In questo capitolo si discute le scelte che sono state considerate come punto di partenza per 
+definire la geometria e caratteristiche fisiche del transistor prima di effettuare alcuna simulazione.
+Verranno illustrate le scelte che si sono ipotizzate inizialmente e poi quelle che sono state cambiate 
+successivamente dopo aver analizzato i risultati delle simulazioni.
 
 % ---------------------------------------------------------------------
 \section{Choice of the architecture}
 
-A \textbf{planar fully-depleted SOI} (FD-SOI, also called UTB-SOI)
-architecture was chosen. At $\Lg = 40$\,nm a bulk planar device would need
-strong channel doping, halo pockets and retrograde wells to keep
-short-channel effects (SCE) under control~\cite{lez03}. In an FD-SOI device, instead,
-the silicon film is so thin that it is completely depleted by the gate,
-and the electrostatic integrity is guaranteed mainly by the \emph{geometry}
-(thin $\tSi$, thin $\tox$) rather than by the doping~\cite{lez03}. The main
-consequences are:
+Si è optato per l'architetttura di un \textbf{planar fully-depleted SOI} (FD-SOI).
+Dato che un dispositivo bulk planar, come quello illustrato nel Lab1, con una lunghezza di canale nominale di $\Lg = 40$\,nm 
+avrebbe avuto bisogno di strong channel doping, halo pockets e retrograde wells per mantenere
+gli effetti di short-channel sotto controllo.
+Nel \textbf{FD-SOI)} invece il film di silicio è abbastanza sottile da essere completamente depleted dal gate,
+in questo modo l'integrità elettrostatica e garantita principalmente dalla geometria del dispositivo (thin $\tSi$, thin $\tox$),
+piuttosto che dal doping.
+
+Ulteriori effetti positivi che otteniamo da questa architettura sono:
 
 \begin{itemize}
-  \item the leakage paths deep in the substrate are cut by the BOX, which
-        also removes the source/drain-to-body junction capacitance;
-  \item the channel can be left almost \emph{undoped}: this increases the
-        hole mobility (less ionised-impurity scattering)~\cite{lez16} and
-        removes the random-dopant fluctuation of $\Vth$;
-  \item since the body doping no longer sets the threshold, $\Vth$ must be
-        adjusted with the \emph{work function of the gate} $\PhiM$, which
-        naturally leads to a metal gate~\cite{lez14,lez18};
-  \item halo/pocket implants and the deep p-well/anti-punch-through implants
-        of the Lab~1 bulk flow become unnecessary and were removed.
+   \item I percosi di leakage nel subrato sono tagliati dall ossido sepolto, rimuovendo dunque le capacità 
+      delle giunzioni source-body e drain-body.
+   \item Il canale può essere lasciato quasi \emph{undoped},
+      aumentando la mobilità delle buche e riduce the random-dopant fluctuation of $\Vth$.
+    \item Siccome non è più il drogaggio del body a controllare la $\Vth$ del dispositivo,
+      si agisce sulla \emph{work function of the gate} $\PhiM$, che porterà successivamente alla scelta del metal-gate.
 \end{itemize}
 
-The p-channel polarity is obtained by inverting all the dopant species with
-respect to the Lab~1 nMOS: an n-type (phosphorus) body and boron-doped
-p$^-$ extensions and p$^+$ source/drain~\cite{lez12}.
+
+% Con un $\Lg = 40$\,nm un bulk planar device would need
+% strong channel doping, halo pockets and retrograde wells to keep
+% short-channel effects (SCE) under control. In an FD-SOI device, instead,
+% the silicon film is so thin that it is completely depleted by the gate,
+% and the electrostatic integrity is guaranteed mainly by the \emph{geometry}
+% (thin $\tSi$, thin $\tox$) rather than by the doping. The main
+% consequences are:
+% 
+% \begin{itemize}
+%   \item the leakage paths deep in the substrate are cut by the BOX, which
+%         also removes the source/drain-to-body junction capacitance;
+%   \item the channel can be left almost \emph{undoped}: this increases the
+%         hole mobility (less ionised-impurity scattering)~\cite{lez16} and
+%         removes the random-dopant fluctuation of $\Vth$;
+%   \item since the body doping no longer sets the threshold, $\Vth$ must be
+%         adjusted with the \emph{work function of the gate} $\PhiM$, which
+%         naturally leads to a metal gate~\cite{lez14,lez18};
+%   \item halo/pocket implants and the deep p-well/anti-punch-through implants
+%         of the Lab~1 bulk flow become unnecessary and were removed.
+% \end{itemize}
+% 
+% The p-channel polarity is obtained by inverting all the dopant species with
+% respect to the Lab~1 nMOS: an n-type (phosphorus) body and boron-doped
+% p$^-$ extensions and p$^+$ source/drain~\cite{lez12}.
 
 % ---------------------------------------------------------------------
 \section{Device structure and geometry}
@@ -143,7 +167,7 @@ S/D contact opening           & --       & $|y| \geq 50$\,nm & Al contacts far e
 \caption{Doping and material choices.}
 \label{tab:doping}
 \small
-\begin{tabularx}{\textwidth}{@{}l p{2.9cm} p{3.1cm} X@{}}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}X@{}}
 \toprule
 \textbf{Region} & \textbf{Initial proposal} & \textbf{Final} & \textbf{Motivation} \\
 \midrule
@@ -159,43 +183,59 @@ Contacts       & --  & Al & As in Lab~1. \\
 \end{table}
 
 \paragraph{Why a metal gate.}
-A polysilicon gate (as in Lab~1) was used in the very first version of the
-flow and replaced by \textbf{tungsten}. A doped poly gate develops a depletion
-layer at the gate/oxide interface (poly-depletion) which adds a capacitance in
-series with $\Cox$: with $\tox = 1.5$\,nm this effect is a large fraction of
-the total gate capacitance. Moreover, in the Lab~1 flow the poly gate requires
-a re-oxidation step, which in our case would consume part of the 10\,nm silicon
-film. Finally, since the body is almost intrinsic, the threshold is set by the
-gate work function, which with a metal is a single, well-defined
-parameter~\cite{lez14,lez18}.
+Inizialmente si era pensato di inserire un gate in polysilicon seguendo il modello del Lab1.
+Ci si è resi conto che questo modello di gate richiedeva un strato di re-ossidazione che avrebbe 
+preso una porzione dei 10\,nm del film di silicio. In più un gate in polysilicio drogato crea una regione
+di svuotamento nel layer gate/oxide che aggiunge un ulteriore capacità in serie con $\Cox$, ed essendo
+$\tox = 1.5$\,nm sarebbe stato un contributo non trascurabile.
+Quindi si è deciso di utilizzare il metal gate, così da avere un body quasi intrinseco, in più si ottiene
+che la tensione di soglia è decisa agendo sulla gate work function, ovvero con un singolo parametro ben definito.
 
-\paragraph{Why $\PhiM = 4.75$\,eV.}
-For a pMOS a work function close to the valence band edge ($\approx5.17$\,eV)
-gives a small $|\Vth|$, whereas a mid-gap value ($\approx4.6$\,eV) gives a large
-$|\Vth|$. The value $4.75$\,eV was chosen in the initial design as a
-compromise between a sufficiently large $|\Vth|$ (low $\Ioff$) and a reasonable
-overdrive $|\VGS-\Vth|$ (high $\Ion$); the estimate of \cref{pp:vth} gives
-$\Vth\approx-0.16$\,V and the simulation confirmed a negative threshold in the
-$-0.2$/$-0.3$\,V range.
+% A polysilicon gate (as in Lab~1) was used in the very first version of the
+% flow and replaced by \textbf{tungsten}. A doped poly gate develops a depletion
+% layer at the gate/oxide interface (poly-depletion) which adds a capacitance in
+% series with $\Cox$: with $\tox = 1.5$\,nm this effect is a large fraction of
+% the total gate capacitance. Moreover, in the Lab~1 flow the poly gate requires
+% a re-oxidation step, which in our case would consume part of the 10\,nm silicon
+% film. Finally, since the body is almost intrinsic, the threshold is set by the
+% gate work function, which with a metal is a single, well-defined
+% parameter~\cite{lez14,lez18}.
+
+
+%%  ---- Da decidere se mettere qua dato che abbiamo deciso alla fine ---- 
+
+% \paragraph{Why $\PhiM = 4.75$\,eV.}
+% For a pMOS a work function close to the valence band edge ($\approx5.17$\,eV)
+% gives a small $|\Vth|$, whereas a mid-gap value ($\approx4.6$\,eV) gives a large
+% $|\Vth|$. The value $4.75$\,eV was chosen in the initial design as a
+% compromise between a sufficiently large $|\Vth|$ (low $\Ioff$) and a reasonable
+% overdrive $|\VGS-\Vth|$ (high $\Ion$); the estimate of \cref{pp:vth} gives
+% $\Vth\approx-0.16$\,V and the simulation confirmed a negative threshold in the
+% $-0.2$/$-0.3$\,V range.
 
 % ---------------------------------------------------------------------
 \section{Implantation and thermal budget design}
 
-The main process constraint of this device is the \textbf{10\,nm silicon film}:
+Il principale constraint di questo disposivo è il \textbf{10\,nm silicon film}:
 \begin{itemize}
-  \item the implanted boron profile (projected range $R_p$ plus a few
-        straggles $\Delta R_p$) must be contained in the film, otherwise
-        dopants are lost in the BOX; this requires \textbf{sub-keV} boron
-        energies;
-  \item the lateral diffusion of boron during the annealing steps must be
-        a small fraction of the half gate length ($20$\,nm), otherwise the
-        source and drain extensions merge under the gate (punch-through,
-        $\Ion/\Ioff \to 1$); this requires a \textbf{very small thermal budget}
-        (spike/flash-like RTA)~\cite{lez07}.
+      \item Il boro implantato deve essere contenuto all'interno del film di silicio, se si usa 
 \end{itemize}
-The design target that was finally reached is a lateral encroachment of
-about $\latdiff$\,nm per side, i.e.\ an n-type channel region about
-$\leffval$\,nm long under the $40$\,nm gate.
+
+% The main process constraint of this device is the \textbf{10\,nm silicon film}:
+% \begin{itemize}
+%   \item the implanted boron profile (projected range $R_p$ plus a few
+%         straggles $\Delta R_p$) must be contained in the film, otherwise
+%         dopants are lost in the BOX; this requires \textbf{sub-keV} boron
+%         energies;
+%   \item the lateral diffusion of boron during the annealing steps must be
+%         a small fraction of the half gate length ($20$\,nm), otherwise the
+%         source and drain extensions merge under the gate (punch-through,
+%         $\Ion/\Ioff \to 1$); this requires a \textbf{very small thermal budget}
+%         (spike/flash-like RTA)~\cite{lez07}.
+% \end{itemize}
+% The design target that was finally reached is a lateral encroachment of
+% about $\latdiff$\,nm per side, i.e.\ an n-type channel region about
+% $\leffval$\,nm long under the $40$\,nm gate.
 
 % ---------------------------------------------------------------------
 \section{Analytical estimates (pen and paper)}
@@ -350,27 +390,27 @@ $\approx\sslin$--$\sssat$\,mV/dec is larger because of SCE (\cref{pp:cox}).
 % \end{figure}
 
 % ---------------------------------------------------------------------
-\section{Summary of the design}
-
-\begin{table}[!htbp]
-\centering
-\caption{Summary of the final design parameters.}
-\label{tab:summary}
-\small
-\begin{tabular}{@{}ll@{}}
-\toprule
-\textbf{Parameter} & \textbf{Value} \\
-\midrule
-Device                         & planar FD-SOI pMOS \\
-$\Lg$ / $\Leff$ (metallurgical) & 40\,nm / $\approx\leffval$\,nm \\
-$\tSi$ / $\tBOX$ / $\tox$      & 10\,nm / 50\,nm / 1.5\,nm \\
-Gate                           & W, 50\,nm, $\PhiM = 4.75$\,eV \\
-Spacers                        & \ce{Si3N4}, 10\,nm \\
-Body / handle wafer            & P, $10^{15}$\,cm$^{-3}$ \\
-LDD implant                    & B, $5\times10^{12}$\,cm$^{-2}$, 0.3\,keV, tilt $0^\circ$ \\
-S/D implant                    & B, $10^{14}$\,cm$^{-2}$, 0.7\,keV, tilt $7^\circ$ \\
-Anneals                        & 1050\,$^\circ$C, 0.05\,s (after LDD) + 1050\,$^\circ$C, 0.05\,s (final) \\
-Supply / bias                  & $|\VDD| = \vddval$\,V, source and substrate grounded \\
-\bottomrule
-\end{tabular}
-\end{table}
+% \section{Summary of the design}
+% 
+% \begin{table}[!htbp]
+% \centering
+% \caption{Summary of the final design parameters.}
+% \label{tab:summary}
+% \small
+% \begin{tabular}{@{}ll@{}}
+% \toprule
+% \textbf{Parameter} & \textbf{Value} \\
+% \midrule
+% Device                         & planar FD-SOI pMOS \\
+% $\Lg$ / $\Leff$ (metallurgical) & 40\,nm / $\approx\leffval$\,nm \\
+% $\tSi$ / $\tBOX$ / $\tox$      & 10\,nm / 50\,nm / 1.5\,nm \\
+% Gate                           & W, 50\,nm, $\PhiM = 4.75$\,eV \\
+% Spacers                        & \ce{Si3N4}, 10\,nm \\
+% Body / handle wafer            & P, $10^{15}$\,cm$^{-3}$ \\
+% LDD implant                    & B, $5\times10^{12}$\,cm$^{-2}$, 0.3\,keV, tilt $0^\circ$ \\
+% S/D implant                    & B, $10^{14}$\,cm$^{-2}$, 0.7\,keV, tilt $7^\circ$ \\
+% Anneals                        & 1050\,$^\circ$C, 0.05\,s (after LDD) + 1050\,$^\circ$C, 0.05\,s (final) \\
+% Supply / bias                  & $|\VDD| = \vddval$\,V, source and substrate grounded \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
