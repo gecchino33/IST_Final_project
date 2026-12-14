@@ -17,7 +17,7 @@ successivamente dopo aver analizzato i risultati delle simulazioni.
 % ---------------------------------------------------------------------
 \section{Choice of the architecture}
 
-Si è optato per l'architetttura di un \textbf{planar fully-depleted SOI} (FD-SOI).
+Si è optato per l'architettura di un \textbf{planar fully-depleted SOI} (FD-SOI).
 Dato che un dispositivo bulk planar, come quello illustrato nel Lab1, con una lunghezza di canale nominale di $\Lg = 40$\,nm 
 avrebbe avuto bisogno di strong channel doping, halo pockets e retrograde wells per mantenere
 gli effetti di short-channel sotto controllo.
@@ -187,7 +187,7 @@ Inizialmente si era pensato di inserire un gate in polysilicon seguendo il model
 Ci si è resi conto che questo modello di gate richiedeva un strato di re-ossidazione che avrebbe 
 preso una porzione dei 10\,nm del film di silicio. In più un gate in polysilicio drogato crea una regione
 di svuotamento nel layer gate/oxide che aggiunge un ulteriore capacità in serie con $\Cox$, ed essendo
-$\tox = 1.5$\,nm sarebbe stato un contributo non trascurabile.
+$\tox = 1.5$\,nm sarebbe stato un contributo capacitivoH non trascurabile.
 Quindi si è deciso di utilizzare il metal gate, così da avere un body quasi intrinseco, in più si ottiene
 che la tensione di soglia è decisa agendo sulla gate work function, ovvero con un singolo parametro ben definito.
 
@@ -218,8 +218,18 @@ che la tensione di soglia è decisa agendo sulla gate work function, ovvero con 
 
 Il principale constraint di questo disposivo è il \textbf{10\,nm silicon film}:
 \begin{itemize}
-      \item Il boro implantato deve essere contenuto all'interno del film di silicio, se si usa 
+      \item Il boro implantato deve essere contenuto all'interno del film di silicio, se si usa
+            una energia di impiantazione troppo elevata si rischia di perdere il dopante all'interno
+            del ossido sepolto. 
+      \item La lateral diffusion del boro nel canale non deve essere superiore a metà della lunghezza di canale 
+            ($20$\,nm), altrimenti si creerebbe una giunzione drain-source sotto il gate (punch-through,
+            $\Ion/\Ioff \to 1$); per questo c'è bisogno di un \textbf{very small thermal budget}.
 \end{itemize}
+
+The design target that was finally reached is a lateral encroachment of
+about $\latdiff$\,nm per side, i.e.\ an n-type channel region about
+$\leffval$\,nm long under the $40$\,nm gate.
+
 
 % The main process constraint of this device is the \textbf{10\,nm silicon film}:
 % \begin{itemize}
