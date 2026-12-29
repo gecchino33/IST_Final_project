@@ -2,10 +2,10 @@
 \chapter{Design iterations}
 \label{sec:iterations}
 
-The values of \cref{sec:design} are the result of an iterative procedure. The
-command files were kept under version control, so each modification can be
-traced. \Cref{tab:iterations} summarises the evolution of the process
-parameters; the reasoning behind each step is discussed below.
+We changed the implant conditions and annealing times first. Once
+the junctions left a continuous n-type region under the gate, we kept
+the process fixed and varied the gate work function in \sdevice{}.
+\Cref{tab:iterations} lists the settings used in each version.
 
 \begin{table}[htbp]
 \centering
@@ -79,8 +79,7 @@ factor of about 6.
 The electrical simulations were set up for a p-channel device (negative
 biases, transfer curves in the linear and saturation regions, see
 \cref{sec:electrical}) and the \texttt{Enormal} mobility degradation model
-was added. The first results, recorded in our internal notes, showed a
-\emph{large} $|\Vth|$ (around $0.8$\,V) and a low on-current
+was added. In this run we obtained $|\Vth|\approx0.8$\,V and a low on-current
 ($\approx80\,\mu$A/$\mu$m), which were attributed to two causes:
 (i) the work function of the default tungsten gate, close to mid-gap, and
 (ii) the high resistance of the thin, lightly doped extensions, which causes
@@ -101,7 +100,7 @@ p-type regions were reduced:
 \begin{itemize}
   \item LDD dose $2.5\times10^{13}\rightarrow10^{13}$\,cm$^{-2}$ and energy
         $0.5\rightarrow0.3$\,keV (shallower profile and smaller lateral
-        straggle, profile fully contained in the 10\,nm film);
+        straggle, reducing the risk of loss to the BOX);
   \item S/D energy $1\rightarrow0.7$\,keV;
   \item final RTA $2\,\mathrm{s}\rightarrow50$\,ms (spike anneal), i.e.\ a
         total budget of only 0.1\,s at 1050\,$^\circ$C.
@@ -112,9 +111,7 @@ The LDD dose was further reduced to $5\times10^{12}$\,cm$^{-2}$, i.e.\ back to
 the value of the initial proposal. With the shorter anneals and the lower
 energy, this dose gives an extension that overlaps the gate by
 $\approx\latdiff$\,nm per side, leaving an n-type channel of
-$\approx\leffval$\,nm (\cref{fig:proc-final}). This was considered the best
-compromise between a wide enough channel region (low leakage, acceptable
-DIBL) and a sufficient gate/extension overlap (low access resistance).
+$\approx\leffval$\,nm (\cref{fig:proc-final}). We kept this dose for the two work-function tests so that the junction positions would remain unchanged.
 
 \section{Iterations 6--7 -- calibration of the gate work function}
 Finally the work function of the tungsten gate was set explicitly in
@@ -122,19 +119,10 @@ Finally the work function of the tungsten gate was set explicitly in
 reducing $|\Vth|$ and increasing $\Ion$. However, according to the estimate of
 \cref{pp:vth}, a $+0.2$\,eV shift of $\PhiM$ moves $\Vth$ by about $+0.2$\,V,
 towards a normally-on device: with $SS\approx80$\,mV/dec this corresponds to an
-increase of $\Ioff$ of more than two decades, which would break the
-$\Ion/\Ioff\geq10^4$ requirement. The final value was therefore set to
+increase of $\Ioff$ of more than two decades, which would put the
+$\Ion/\Ioff\geq10^4$ requirement at risk. The final value was therefore set to
 \textbf{4.75\,eV}, the value of the initial design, using the
 \verb|MetalWorkfunction(Workfunction = 4.75)| syntax.
 % NOTE for the authors: if you have the ID-VG curve obtained with 4.95 eV, add it
 % (it is a strong additional analysis). Please double-check that this reasoning
 % matches what you observed.
-
-\begin{keybox}[Lesson learned.]
-For a 40\,nm FD-SOI device the critical process knob is the
-\emph{thermal budget}: the anneals of the 180\,nm Lab~1 flow had to be reduced
-by more than two orders of magnitude (15.1\,s $\rightarrow$ 0.1\,s) and the
-implant energies scaled to sub-keV values to keep the junctions $\approx\latdiff$\,nm
-inside the gate edges. Once the channel length was under control, $\Vth$ was
-set with the gate work function.
-\end{keybox}

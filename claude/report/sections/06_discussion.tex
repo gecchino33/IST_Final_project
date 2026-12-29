@@ -4,7 +4,7 @@
 
 \section{Short-channel effects}
 
-The subthreshold swing ($\approx\sslin$--$\sssat$\,mV/dec) is about 30\,\%
+The subthreshold swing ($\approx\sslin$--$\sssat$\,mV/dec) is about 30--39\,\%
 larger than the ideal value of $\approx61$\,mV/dec of a fully-depleted film,
 and the DIBL is $\approx\dibl$\,mV/V. Both are within the targets of the initial
 proposal ($<100$\,mV/dec and $<100$\,mV/V) but indicate a moderate short-channel
@@ -12,8 +12,8 @@ effect. This is consistent with the electrostatic analysis of \cref{pp:cox}:
 the metallurgical channel length ($\approx\leffval$\,nm) is only about
 $4\lambda$, where $\lambda\approx6.7$\,nm is the natural length of the
 $\tSi = 10$\,nm / $\tox = 1.5$\,nm structure. The drain field therefore
-penetrates the channel and lowers the source--channel barrier, which also
-explains why $SS_\mathrm{sat} > SS_\mathrm{lin}$. In addition, the 50\,nm BOX
+penetrates the channel and lowers the source--channel barrier, although the small difference
+between the two swing estimates also depends on the extraction window. In addition, the 50\,nm BOX
 offers a path for the drain field lines towards the back of the film
 (fringing through the BOX), a known contributor to DIBL in FD-SOI with thick
 BOX.
@@ -31,52 +31,41 @@ in agreement with the simulation. This explains why a larger work function
 
 \section{On-current and series resistance}
 
-The transconductance of both curves decreases at high $|\VGS|$
-(\cref{fig:idvg}): the linear-region current tends to saturate around
-$70\,\mu$A/$\mu$m. Two mechanisms contribute: the mobility degradation due
-to the high vertical field (\texttt{Enormal} model, $\tox = 1.5$\,nm) and the
-access resistance of the 10\,nm thick, lightly doped p$^-$ extensions
-(only $5\times10^{12}$\,cm$^{-2}$), whose ohmic drop reduces the effective
-$|\VGS|$ and $|\VDS|$. This is the price paid to keep the lateral diffusion
-small (\cref{sec:iterations}).
+We converted the current readings from \cref{fig:idvg} to linear units
+and estimated the average transconductance per unit width as $|\Delta\ID/\Delta\VGS|$ over two gate intervals.
 
-\begin{guideline}[ADDITIONAL ANALYSES -- up to +20\,\% of the mark]
-The project description asks to \emph{investigate} unexpected results by
-plotting internal quantities, and rewards additional analyses. The files
-\file{IDVG\_lin\_*\_des.tdr}, \file{IDVG\_sat\_*\_des.tdr} and \file{IDVD\_on\_*\_des.tdr}
-(saved at the end of each sweep) and \file{equil\_*\_des.tdr} already contain all the
-fields listed in the \texttt{Plot} section. Suggested figures (Sentaurus Visual,
-zoom on the film, high resolution):
-\begin{enumerate}
-  \item \textbf{hole density} in the ON state, lin vs.\ sat (channel pinch-off near the drain);
-  \item \textbf{valence-band energy} along a horizontal cut at $x\approx1$\,nm
-        at $\VDS = -0.05$ and $-1$\,V, $\VGS = 0$: direct visualisation of DIBL
-        (barrier lowering);
-  \item \textbf{electric field} (parallel and normal components) and
-        \textbf{hole mobility} in the ON state: supports the discussion on
-        $\Ion$ and series resistance;
-  \item \textbf{space charge} at equilibrium: shows that the film is fully depleted;
-  \item ID--VG with $\PhiM = 4.95$\,eV vs.\ 4.75\,eV (if available): quantitative
-        support of iteration~6--7;
-  \item effect of a back-gate (substrate) bias, e.g.\ $V_\mathrm{sub} = \pm1$\,V,
-        on $\Vth$ (body factor of FD-SOI).
-\end{enumerate}
-For each figure add one paragraph of comment. Then delete this box.
-\end{guideline}
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+&\multicolumn{2}{c}{Average $|g_m|$ ($\mu$S/$\mu$m)}\\
+$|\VGS|$ interval (V) & $\VDS=-0.05$\,V & $\VDS=-1$\,V\\
+\midrule
+0.4--0.6 & 131 & 509\\
+0.8--1.0 & 56 & 716\\
+\bottomrule
+\end{tabular}
+\end{center}
 
-\section{Possible improvements}
+At low drain bias the slope falls by more than half. At high drain
+bias it continues to rise. The flattening of the low-bias curve is
+consistent with mobility degradation at high transverse field and
+voltage drops in the thin extensions. Terminal currents alone cannot
+separate these contributions.
 
-\begin{itemize}
-  \item \textbf{Thinner film} ($\tSi\approx6$--$7$\,nm) or a high-$k$ gate dielectric
-    (lower EOT): smaller $\lambda$, better $SS$ and DIBL~\cite{lez18}.
-  \item \textbf{Thin BOX with ground plane} (UTBB-FD-SOI, $\tBOX\approx20$--$25$\,nm):
-    reduces the fringing field through the BOX and enables back-bias $\Vth$ tuning.
-  \item \textbf{Raised source/drain} (selective epitaxy) and \textbf{silicide}
-    contacts: reduce the access resistance of the thin film without increasing
-    the lateral diffusion.
-  \item \textbf{Laser/flash annealing} (sub-ms) to activate higher LDD doses
-    with negligible diffusion.
-  \item \textbf{Full replacement-metal-gate flow} with a p-type work-function metal
-    (e.g.\ TiN-based stacks) for a real implementation of the $\PhiM = 4.75$\,eV
-    gate~\cite{lez14}.
-\end{itemize}
+\section{Sensitivity to drain bias}
+A second check uses the off-state currents. Their ratio is
+$\ioffsat/\iofflin\simeq9.6$. A rigid shift of 70\,mV with a swing
+of 79--85\,mV/dec would predict a factor of $10^{70/85}$ to
+$10^{70/79}$, or about 6.7--7.7. The discrepancy shows the limit of
+a rigid translation. At 100\,nA/$\mu$m the measured shift is about
+75\,mV, already larger than at the threshold criterion.
+
+\section{Effect of the extension dose}
+
+The extension dose changed several times during the design. To isolate
+its effect, a useful comparison would be to repeat the two transfer
+sweeps at $5\times10^{12}$ and $10^{13}$\,cm$^{-2}$ with the same
+4.75\,eV gate and the same two 50\,ms anneals. The low-bias current
+would show whether the higher dose reduces the total on-resistance.
+The change in $\Ioff$ and the junction positions would show how much
+that improvement costs in leakage and gate overlap.

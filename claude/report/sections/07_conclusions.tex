@@ -2,38 +2,22 @@
 \chapter{Conclusions}
 \label{sec:conclusions}
 
-A planar FD-SOI pMOSFET with the assigned physical gate length
-$\Lg = 40$\,nm was designed, fabricated in \sprocess{} and characterised in
-\sdevice. Starting from the Lab~1 bulk-nMOS flow, the process was converted to
-an SOI p-channel device (10\,nm Si film, 50\,nm BOX, deposited 1.5\,nm oxide,
-tungsten gate, boron extensions and source/drain) and then tuned iteratively.
-The decisive step was the reduction of the thermal budget from 15.1\,s to
-0.1\,s at 1050\,$^\circ$C, together with sub-keV implant energies, which limited
-the lateral encroachment of the p-type regions to $\approx\latdiff$\,nm per side.
-The threshold was then set with the gate work function ($\PhiM = 4.75$\,eV).
+The 40\,nm gate left only 20\,nm on either side of the channel centre.
+This made the annealing times inherited from Lab~1 the first process
+parameter we had to reconsider. We reduced the total time at
+1050\,$^\circ$C from 15.1\,s to 0.10\,s and lowered the boron implant
+energies to 0.3 and 0.7\,keV. In the final SOI structure the extensions
+reach about 7\,nm under each gate edge, leaving approximately 26\,nm
+between the junctions near the surface.
 
-All the specifications are met:
-\begin{enumerate}[label=(\Alph*)]
-  \item $\Lg = 40$\,nm, as assigned;
-  \item p-type SOI transistor with buried oxide;
-  \item working transistor with
-        $\Ion/\Ioff\approx\ionoff\times10^{4}\geq10^{4}$ at $|\VDD| = \vddval$\,V,
-        $V_\mathrm{th,sat}\approx\vthsat$\,V, $SS\approx\sslin$--$\sssat$\,mV/dec
-        and DIBL $\approx\dibl$\,mV/V.
-\end{enumerate}
-The residual short-channel effects and the access resistance of the thin
-extensions are the main limitations; thinner films, thinner BOX, raised
-source/drain and advanced annealing are the natural next steps.
+With the gate work function set to 4.75\,eV, the pMOS draws about
+$\ioffsat$\,nA/$\mu$m at zero gate bias and $\ionsat\,\mu$A/$\mu$m
+at $\VGS=-1$\,V, both at $\VDS=-1$\,V. The resulting ratio of
+$\ionoff\times10^4$ exceeds the required $10^4$. The independent
+drain sweep gives $423\,\mu$A/$\mu$m at the same on-state bias,
+within 1\,\% of the transfer-curve estimate.
 
-\vspace{1em}
-\begin{guideline}[SUBMISSION CHECKLIST]
-\begin{itemize}
-  \item[$\square$] group name, authors and student IDs on the title page (\file{main.tex});
-  \item[$\square$] pen-and-paper section completed (\cref{sec:pp});
-  \item[$\square$] high-resolution process snapshots, doping profiles and $\ID$--$\VDS$ figure;
-  \item[$\square$] figures of merit re-extracted with Inspect and updated in \file{values.tex};
-  \item[$\square$] additional analyses (\cref{sec:discussion});
-  \item[$\square$] ZIP with \file{sprocess\_fps.cmd} and \file{sdevice\_des.cmd};
-  \item[$\square$] uncomment \verb|\guidelinesfalse| in \file{main.tex} and recompile.
-\end{itemize}
-\end{guideline}
+The drain still shifts the threshold by about 70\,mV between the two
+biases. This matters most in the off state, where the current increases
+almost tenfold. For this reason we would check the leakage at full
+drain bias before accepting any further increase in the extension dose.

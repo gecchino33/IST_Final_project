@@ -2,27 +2,22 @@
 \chapter{Introduction}
 \label{sec:intro}
 
-\section{Assignment and specifications}
+Our assignment was to design a planar pMOS transistor on silicon-on-insulator
+(SOI) with a physical gate length of 40\,nm. The project requires an
+on/off current ratio of at least $10^4$.
 
-The goal of the project is the \emph{design}, the \emph{fabrication} (simulated
-with \sprocess) and the \emph{verification} (electrical simulation with
-\sdevice) of a planar SOI transistor~. The assignment of our
-group is:
+We started from the 180\,nm bulk nMOS process used in Lab~1. In our
+device the active silicon is only 10\,nm thick and sits on a 50\,nm
+buried oxide (BOX). This left little room for the boron implants.
+We needed enough dopant under the spacers to connect the channel to
+the source and drain, while keeping the two extensions apart under
+the gate.
 
-\begin{itemize}
-  \item transistor type: \textbf{p-channel} (pMOS) on an \textbf{SOI} substrate;
-  \item nominal physical gate length: $\boldsymbol{\Lg = 40}$\,\textbf{nm}.
-\end{itemize}
-
-The device must satisfy the three mandatory specifications of the project
-description: (A) the gate length must be the assigned one, (B) the device must
-be of the assigned type (P-MOS) and must have a buried oxide (BOX) under the silicon
-film because it's a \textbf{Silicon-On-Insulator} mosfe, (C) the transistor must work, i.e.\ it must show an
-$\Ion/\Ioff$ ratio of at least $10^{4}$, as indicated by the IRDS
-roadmap~. Also, the threshold voltage $\Vth$, the
-subthreshold swing $SS$ and the drain-induced barrier lowering (DIBL) must be
-extracted, stating the bias conditions, the extraction methods and the supply
-voltage.
+We used \sprocess{} to compare the junction positions with the gate
+edges. In \sdevice{} we then swept the gate voltage at two drain
+biases to measure the threshold voltage, subthreshold swing and
+drain-induced barrier lowering (DIBL). We chose a supply magnitude
+of 1\,V for the on/off current measurement.
 
 % //// rimosso perchè mi sembra inutile ////
 

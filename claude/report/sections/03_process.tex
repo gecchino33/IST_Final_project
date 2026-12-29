@@ -3,21 +3,17 @@
 \label{sec:process}
 
 The fabrication was simulated in 2D with \sprocess, using the Lab~1
-\file{sprocess\_fps.cmd}~\cite{lab1} as a template. As in the tutorial, only
+\file{sprocess\_fps.cmd} as a template. As in the tutorial, only
 half of the device ($0 \le y \le 100$\,nm, $y=0$ at the gate centre) is
 simulated and the structure is mirrored at the end. The complete command
 file is reported in \cref{app:sprocess}.
 \emph{Note:} the structure file names (\file{n1\_NMOS*.tdr}) were kept as in the
 template to preserve the post-processing setup; they refer to the pMOS.
 
-\begin{guideline}[FIGURE QUALITY]
-The project description asks for \emph{readable, high-resolution} images.
-The current snapshots (\file{figures/process/}) are $\approx500$\,px wide.
-Re-export them from \textsc{Sentaurus Visual} at higher resolution (File
-$\rightarrow$ Export, $\geq$1500\,px, same zoom for all steps, NetActive with a
-symmetric log colour scale) and overwrite the files with the \emph{same name}:
-no change to the \LaTeX{} source is needed.
-\end{guideline}
+In the process maps, $x$ is depth from the silicon surface and $y$ runs
+along the channel. Both axes are in $\mu$m. The colour scale changes
+between steps. We compare the labelled extrema of \texttt{NetActive}
+(in cm$^{-3}$) to track the doping through the anneals.
 
 % ---------------------------------------------------------------------
 \section{Differences with respect to the Lab~1 flow}
@@ -113,7 +109,7 @@ for the oxide etch.
 \label{fig:proc-gate}
 \end{figure}
 
-\subsection{p$^-$ LDD extensions}
+\subsection{\texorpdfstring{p$^-$}{p-} LDD extensions}
 
 \begin{lstlisting}[numbers=none]
 refinebox Silicon min= {0.0 0.01} max= {0.01 0.05} xrefine= {0.0005 0.0005 0.0005} yrefine= {0.002 0.002 0.002} add
@@ -127,8 +123,8 @@ between $y = 10$ and $50$\,nm, i.e.\ around the gate edge where the extension
 junction forms. Boron is implanted at 0.3\,keV with no tilt, self-aligned to the
 gate, and activated by a 50\,ms spike anneal at 1050\,$^\circ$C. The
 dose of $5\times10^{12}$\,cm$^{-2}$ gives a peak active concentration of about
-$10^{19}$\,cm$^{-3}$ (\cref{fig:proc-ldd}b), slightly above the
-$5\times10^{18}$\,cm$^{-3}$ target. After this step the junction is located
+$10^{19}$\,cm$^{-3}$ (\cref{fig:proc-ldd}b), compared with the nominal film average of
+$5\times10^{18}$\,cm$^{-3}$. After this step the junction is located
 at $|y|\approx13$\,nm at the top interface, i.e.\ $\approx\latdiff$\,nm under the
 gate edge. The separate LDD RTA of the template (1050\,$^\circ$C, 5\,s) was
 removed (see \cref{sec:iterations}).
@@ -149,7 +145,12 @@ $\approx-1.1\times10^{19}$\,cm$^{-3}$).}
 \label{fig:proc-ldd}
 \end{figure}
 
+\clearpage
+\begingroup
+\setlength{\intextsep}{6pt}
+\setlength{\parskip}{2pt}
 \subsection{Nitride spacers}
+\enlargethispage{2\baselineskip}
 
 \begin{lstlisting}[numbers=none]
 deposit material= {Nitride} type= isotropic   time= 1 rate= {0.01}
@@ -163,13 +164,13 @@ over-etch component was scaled from the template proportionally to the new
 thickness. The spacer offsets the following p$^+$ implant by 10\,nm from the
 gate edge, so that the heavily doped region does not reach the channel.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
-\begin{subfigure}{0.49\textwidth}
+\begin{subfigure}{0.41\textwidth}
   \includegraphics[width=\linewidth]{figures/process/Plot_n1_NMOS11_fps.png}
   \caption{Nitride deposition (\file{NMOS11}).}
-\end{subfigure}\hfill
-\begin{subfigure}{0.49\textwidth}
+\end{subfigure}\hspace{0.04\textwidth}
+\begin{subfigure}{0.41\textwidth}
   \includegraphics[width=\linewidth]{figures/process/Plot_n1_NMOS12_fps.png}
   \caption{Spacer etch-back (\file{NMOS12}).}
 \end{subfigure}
@@ -177,7 +178,7 @@ gate edge, so that the heavily doped region does not reach the channel.
 \label{fig:proc-spacer}
 \end{figure}
 
-\subsection{p$^+$ source/drain and final anneal}
+\subsection{\texorpdfstring{p$^+$}{p+} source/drain and final anneal}
 
 \begin{lstlisting}[numbers=none]
 refinebox Silicon min= {0.0 0.02} max= {0.01 0.1} xrefine= {0.0005 0.0005 0.0005} yrefine= {0.005 0.005 0.005} add
@@ -186,24 +187,20 @@ implant Boron dose= 1.000e+14<cm-2> energy= 0.7<keV> tilt= 7<degree> rotation= -
 diffuse temperature= 1050<C> time= 0.05<s>
 \end{lstlisting}
 
-The source/drain are implanted with boron, $10^{14}$\,cm$^{-2}$ at 0.7\,keV.
-The $7^\circ$ tilt of the template was kept to reduce channelling; the
-energy is chosen so that the profile is contained in the 10\,nm film
-(\cref{pp:implant}). The dose was kept moderate ($10^{14}$ instead of the
-$5\times10^{15}$\,cm$^{-2}$ of Lab~1) because in a 10\,nm film a higher dose
-would exceed the solid solubility and would increase the lateral spread.
-The as-implanted peak is $\approx1.3\times10^{20}$\,cm$^{-3}$
-(\cref{fig:proc-sd}a). A final spike anneal (1050\,$^\circ$C, 50\,ms)
-activates the dopants; after it the active peak is
-$\approx6.6\times10^{19}$\,cm$^{-3}$ (\cref{fig:proc-sd}b).
+The $7^\circ$ tilt limits channelling. At 0.7\,keV, boron penetrates less
+deeply than in the initial design (\cref{pp:implant}). The dose of
+$10^{14}$\,cm$^{-2}$ corresponds to the target film average and limits
+lateral spread. The peak magnitude of \texttt{NetActive} falls from
+$1.3\times10^{20}$ to $6.6\times10^{19}$\,cm$^{-3}$ after the final
+50\,ms anneal (\cref{fig:proc-sd}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
-\begin{subfigure}{0.49\textwidth}
+\begin{subfigure}{0.41\textwidth}
   \includegraphics[width=\linewidth]{figures/process/Plot_n1_NMOS14_fps.png}
   \caption{p$^+$ implant (\file{NMOS14}).}
-\end{subfigure}\hfill
-\begin{subfigure}{0.49\textwidth}
+\end{subfigure}\hspace{0.04\textwidth}
+\begin{subfigure}{0.41\textwidth}
   \includegraphics[width=\linewidth]{figures/process/Plot_n1_NMOS15_fps.png}
   \caption{Final RTA (\file{NMOS15}).}
 \end{subfigure}
@@ -211,6 +208,8 @@ $\approx6.6\times10^{19}$\,cm$^{-3}$ (\cref{fig:proc-sd}b).
 \label{fig:proc-sd}
 \end{figure}
 
+\endgroup
+\clearpage
 \subsection{Contacts and final structure}
 
 \begin{lstlisting}[numbers=none]
@@ -258,30 +257,54 @@ self-aligned to the spacers.}
 \label{fig:proc-final}
 \end{figure}
 
+\clearpage
 \section{Doping profiles}
 
-\begin{guideline}[1D DOPING PROFILES -- figure to add]
-The command file already writes three 1D cuts:
-\file{n1\_NMOS\_channel.plx} ($y=0$), \file{n1\_NMOS\_ldd.plx}
-($y=25$\,nm) and \file{n1\_NMOS\_sd.plx} ($y=90$\,nm). The current
-\file{foto/Plot\_1.png} is unreadable (the legend covers the curves).
-Open the three \file{.plx} in \textsc{Inspect}, plot \texttt{BTotal},
-\texttt{NetActive} vs.\ depth on a \emph{log} y-axis ($|$NetActive$|$),
-restrict $x$ to 0--15\,nm so that the Si/BOX interface at 10\,nm is visible,
-and export as \file{figures/process/profiles\_vertical.png}.
-A lateral cut along $x = 1$\,nm (top of the film) is the best way to
-\emph{measure} the $\approx\latdiff$\,nm lateral diffusion: add it as
-\file{profiles\_lateral.png}. Then remove the placeholder below.
-Comment on: (i) the profiles are contained in the 10\,nm film (little B in the
-BOX), (ii) the junction position $|y|\approx13$\,nm, (iii) peak active vs.\
-total boron (activation).
-\end{guideline}
+We took three vertical cuts through the final structure in
+\cref{fig:proc-final}. The first passes through the centre of the gate
+($y=0$), the second through the extension under the spacer ($y=25$\,nm)
+and the third through the drain ($y=90$\,nm). We show the first 10\,nm of each cut,
+from the silicon surface to the BOX.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
-\placeholderfig[0.22\textheight]{Vertical (\file{profiles\_vertical.png}) and lateral
-(\file{profiles\_lateral.png}) doping profiles.\\
-Replace with \texttt{\textbackslash includegraphics}.}
-\caption{Doping profiles of the final structure.}
-\label{fig:profiles}
+\includegraphics[width=\linewidth]{figures/process/doping_net.png}
+\caption{Magnitude of the net active doping below the gate centre,
+the spacer and the drain contact. The legend gives the lateral position
+of each cut. The horizontal axis gives depth in $\mu$m, from the surface
+to the BOX at $0.010\,\mu$m.}
+\label{fig:vertical}
 \end{figure}
+At the gate centre the net doping stays close to the initial phosphorus
+concentration of $10^{15}$\,cm$^{-3}$. The sign of the doping is visible
+in the process map in \cref{fig:proc-final}. Near the top interface the
+n-type region spans roughly 26\,nm, leaving about $(40-26)/2=7$\,nm of
+overlap on either side. The n-type region widens slightly towards the BOX.
+
+The difference between the two implants is clearest at the bottom of
+the film. Under the spacer the net doping magnitude falls from a peak
+near $10^{19}$\,cm$^{-3}$ to about $2.7\times10^{17}$\,cm$^{-3}$.
+In the drain it stays above $3\times10^{19}$\,cm$^{-3}$ even at the BOX.
+The profiles end at the interface, so we cannot determine how much
+boron entered the oxide.
+
+\clearpage
+\subsection{Boron distribution and activation}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.94\linewidth]{figures/process/doping_boron.png}
+\caption{Total boron after annealing. The peak lies about 1.5\,nm below
+the surface under the spacer (orange) and about 3\,nm deep in the drain (blue).}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.94\linewidth]{figures/process/doping_sd.png}
+\caption{Drain profile at $y=90$\,nm. Total boron (blue) exceeds the
+magnitude of the net active doping (red) throughout the film.}
+\end{figure}
+
+At a depth of about 3\,nm in the drain, the total boron concentration
+is approximately $1.1\times10^{20}$\,cm$^{-3}$ and the net active
+concentration has a magnitude of about $5\times10^{19}$\,cm$^{-3}$.
+The phosphorus background is too low to account for this difference.
+The two curves suggest incomplete activation after the 50\,ms anneal.
